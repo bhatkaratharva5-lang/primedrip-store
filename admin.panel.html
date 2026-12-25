@@ -35,13 +35,15 @@
 
     <div class="glass rounded-2xl p-4">
       <h2 class="font-bold mb-3">Add New Product</h2>
-      <form onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+      <form onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-2 text-xs">
         <input id="p-name" required placeholder="Product Name" class="border rounded-lg px-2 py-1.5" />
         <input id="p-cat" required placeholder="Category" class="border rounded-lg px-2 py-1.5" />
         <input id="p-price" type="number" required placeholder="Price ₹" class="border rounded-lg px-2 py-1.5" />
         <input id="p-fab" required placeholder="Fabric" class="border rounded-lg px-2 py-1.5" />
+        <input id="p-img" placeholder="Image URL (Optional)" class="border rounded-lg px-2 py-1.5" />
         <button class="gold-btn rounded-lg font-bold py-1.5">Add Product</button>
       </form>
+      <p class="text-[11px] text-neutral-500 mt-2">Tip: Image URL khali chhodoge toh automatic T-Shirt/Hoodie SVG mockup dikhega.</p>
     </div>
   </div>
 
@@ -97,7 +99,8 @@
           name: document.getElementById("p-name").value,
           category: document.getElementById("p-cat").value,
           price: document.getElementById("p-price").value,
-          fabric: document.getElementById("p-fab").value
+          fabric: document.getElementById("p-fab").value,
+          image_url: document.getElementById("p-img").value.trim()
         })
       });
       alert("Product added!");
