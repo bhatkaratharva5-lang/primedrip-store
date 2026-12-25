@@ -1,413 +1,715 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PrimeDRIP — Premium Print-on-Demand Streetwear</title>
-  <meta name="description" content="Limited batch oversized tees, hoodies & gaming streetwear crafted on demand. Prepaid UPI checkout across India." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PrimeDRIP | Streetwear & Anime Drops</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background:
-        radial-gradient(circle at 8% 8%, rgba(212,175,55,0.20), transparent 38%),
-        radial-gradient(circle at 92% 12%, rgba(255,223,128,0.18), transparent 32%),
-        linear-gradient(135deg, #fffdf9 0%, #f8f4ec 55%, #ffffff 100%);
-      color: #1c1914;
-      min-height: 100vh;
+      background-color: #000000;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
     .glass {
-      background: rgba(255,255,255,0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(212,175,55,0.32);
-      box-shadow: 0 10px 28px rgba(180,140,40,0.08);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .gold-text {
-      background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #8b6508 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .glass-card {
+      background: rgba(18, 18, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .gold-btn {
-      background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(184,134,11,0.26);
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-2px);
     }
-    .gold-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
-    .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(184,134,11,0.15); }
-    .pill-active { background: linear-gradient(135deg, #d4af37, #b8860b); color: #fff; border-color: transparent; }
+    img {
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #000; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 99px; }
   </style>
 </head>
-<body class="antialiased">
+<body class="min-h-screen overflow-x-hidden" oncontextmenu="return false;">
 
-  <!-- Sticky Top Nav -->
-  <header class="sticky top-0 z-40 px-3 sm:px-4 pt-3">
-    <nav class="glass max-w-7xl mx-auto rounded-2xl px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <a href="/" class="flex items-center gap-2 shrink-0">
-        <span class="w-8 h-8 rounded-xl gold-btn flex items-center justify-center font-extrabold text-sm">P</span>
-        <span class="font-extrabold text-lg sm:text-xl tracking-tight">Prime<span class="gold-text">DRIP</span></span>
-      </a>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full glass border-sky-400/50 text-sm font-semibold text-sky-300 shadow-2xl whitespace-nowrap"></div>
 
-      <!-- Search Bar (Desktop) -->
-      <div class="hidden md:flex flex-1 max-w-md mx-4">
-        <input id="search-desktop" oninput="syncSearch(this.value)" type="text" placeholder="Search oversized tees, hoodies, anime, gaming..."
-          class="w-full rounded-xl bg-white/80 border border-amber-300/60 px-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
-      </div>
-
-      <div class="flex items-center gap-1.5 sm:gap-2 text-xs font-semibold">
-        <button onclick="openCart()" class="glass relative px-3 py-2 rounded-xl hover:bg-amber-50 transition flex items-center gap-1.5">
-          <span>Bag</span>
-          <span id="cart-count" class="gold-btn text-[10px] px-1.5 py-0.5 rounded-full leading-none">0</span>
-        </button>
-        <a href="/track.html" class="hidden sm:inline-block px-3 py-2 rounded-xl hover:bg-amber-100/60 transition">Track</a>
-        <a href="/auth.html" class="gold-btn px-3 sm:px-4 py-2 rounded-xl transition">Login</a>
-      </div>
-    </nav>
-    <!-- Mobile Search -->
-    <div class="md:hidden max-w-7xl mx-auto mt-2">
-      <input id="search-mobile" oninput="syncSearch(this.value)" type="text" placeholder="Search tees, hoodies, samurai, gaming..."
-        class="w-full rounded-xl glass px-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
-    </div>
-  </header>
-
-  <!-- Hero Banner -->
-  <section class="max-w-7xl mx-auto px-4 pt-8 pb-5 text-center">
-    <div class="glass inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-amber-800 mb-3">
-      <span>Limited Drop Active</span> • <span>Use Code <strong class="underline">DRIP10</strong> for 10% OFF</span>
-    </div>
-    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-      Streetwear Marketplace.<br /><span class="gold-text">Crafted On Demand.</span>
-    </h1>
-    <p class="mt-2 text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto">
-      Heavyweight 240–350 GSM tees & hoodies. All-India prepaid UPI delivery in typically 5–7 working days.
-    </p>
-  </section>
-
-  <!-- Filter & Sort Bar -->
-  <section class="max-w-7xl mx-auto px-4 pb-5">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div id="category-pills" class="flex flex-wrap gap-2"></div>
-      <div class="flex items-center gap-2 shrink-0">
-        <span class="text-xs text-neutral-500 font-semibold" id="result-count">0 items</span>
-        <select id="sort-select" onchange="applyFilters()" class="glass rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none">
-          <option value="default">Sort: Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-        </select>
-      </div>
-    </div>
-  </section>
-
-  <!-- Product Grid -->
-  <main class="max-w-7xl mx-auto px-4 pb-16">
-    <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
-    <p id="empty-state" class="hidden text-center text-sm text-neutral-500 py-16">No matching products found. Try another search or category.</p>
-  </main>
-
-  <!-- Quick View + Size Chart Modal -->
-  <div id="quick-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 backdrop-blur-sm px-4 py-6 overflow-y-auto">
-    <div class="glass bg-white/95 w-full max-w-2xl rounded-3xl p-5 sm:p-6 relative grid grid-cols-1 sm:grid-cols-2 gap-5">
-      <button onclick="closeQuickView()" class="absolute top-3 right-4 text-neutral-500 hover:text-black font-bold text-lg">✕</button>
-      <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-amber-50 border border-amber-200">
-        <img id="qv-img" src="" alt="" class="w-full h-full object-cover" />
-      </div>
-      <div class="flex flex-col justify-between">
-        <div>
-          <span id="qv-cat" class="text-[10px] font-bold uppercase tracking-wider text-amber-700"></span>
-          <h2 id="qv-name" class="text-xl font-extrabold mt-0.5 leading-snug"></h2>
-          <p id="qv-fabric" class="text-xs text-neutral-600 mt-1"></p>
-          <p id="qv-price" class="text-2xl font-extrabold gold-text mt-2"></p>
-
-          <div class="mt-3">
-            <label class="text-xs font-bold block mb-1.5">Select Size</label>
-            <div class="flex gap-1.5" id="qv-sizes"></div>
-          </div>
-
-          <div class="mt-4 p-3 rounded-xl bg-amber-50/80 border border-amber-200/70 text-[11px] text-neutral-700">
-            <p class="font-bold text-amber-900 mb-1">Size Guide (Inches)</p>
-            <p>S: Chest 38 | M: 40 | L: 42 | XL: 44 | XXL: 46</p>
-            <p class="mt-1 text-neutral-500">Wash Care: Cold machine wash inside out. Do not iron directly on print.</p>
-          </div>
+  <!-- ========================================================= -->
+  <!-- 1. AUTH GATE (Sirf 1 Trial Product + Login/Signup Box)     -->
+  <!-- ========================================================= -->
+  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.14),_transparent_55%)]">
+    <div class="max-w-3xl w-full grid md:grid-cols-2 gap-6 glass rounded-3xl p-6 md:p-8 shadow-2xl">
+      
+      <!-- Single Trial Product Preview -->
+      <div class="flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-white/10 pb-6 md:pb-0 md:pr-6">
+        <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-sky-500/15 text-sky-400 border border-sky-500/30 mb-3">
+          Live Drop Preview • <span id="gate-viewers">14</span> Viewing
+        </span>
+        <img 
+          src="https://i.ibb.co/d9d2GdR/t4wa5-512.avif" 
+          alt="Attack on Titan Eren Oversized Tee" 
+          class="w-48 h-56 object-cover rounded-2xl shadow-xl mb-4 border border-white/15"
+        />
+        <h3 class="font-bold text-lg text-white">Attack on Titan Eren Tee</h3>
+        <div class="flex items-center gap-2 mt-1">
+          <span class="text-sky-400 font-extrabold text-xl">₹599</span>
+          <span class="text-gray-500 line-through text-sm">₹999</span>
+          <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded">40% OFF</span>
         </div>
-        <button onclick="addFromQuickView()" class="gold-btn w-full py-3 rounded-xl font-bold text-sm mt-4 transition">Add to Bag</button>
+        <p class="text-xs text-gray-400 mt-2 max-w-[230px]">
+          Sign up or login to unlock all drops, cart, promo codes &amp; prepaid checkout.
+        </p>
+        <div class="mt-3 flex items-center gap-2 text-[11px] text-emerald-400 font-medium">
+          <span>🔒 Prepaid Only</span>
+          <span>•</span>
+          <span>⚡ Pan-India Dispatch</span>
+        </div>
       </div>
+
+      <!-- Login / Signup Form -->
+      <div class="flex flex-col justify-center">
+        <div class="mb-4">
+          <div class="text-2xl font-black tracking-tight">
+            Prime<span class="text-sky-400">DRIP</span>
+          </div>
+          <h2 id="auth-title" class="text-lg font-bold mt-1 text-white">Welcome back</h2>
+          <p id="auth-subtitle" class="text-xs text-gray-400">Login to unlock the full streetwear store.</p>
+        </div>
+
+        <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+          <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full p-3 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-sky-400 text-sm text-white placeholder-gray-400" />
+          <input id="auth-email" type="text" placeholder="Email or 10-digit Mobile" required class="w-full p-3 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-sky-400 text-sm text-white placeholder-gray-400" />
+          
+          <div class="relative">
+            <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" required class="w-full p-3 pr-12 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-sky-400 text-sm text-white placeholder-gray-400" />
+            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-white">
+              Show
+            </button>
+          </div>
+
+          <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.98] font-bold text-black text-sm transition shadow-lg shadow-sky-500/20">
+            Login &amp; Unlock Store
+          </button>
+        </form>
+
+        <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs text-gray-400 hover:text-sky-400 text-center w-full transition">
+          New to PrimeDRIP? Create an account
+        </button>
+      </div>
+
     </div>
   </div>
 
-  <!-- Cart & Checkout Drawer -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden items-center justify-end bg-black/45 backdrop-blur-sm">
-    <div class="bg-[#fffdf9] w-full max-w-md h-full flex flex-col shadow-2xl">
-      <div class="p-4 border-b border-amber-200 flex items-center justify-between">
-        <h2 class="text-lg font-extrabold">Your Shopping Bag</h2>
-        <button onclick="closeCart()" class="text-neutral-500 hover:text-black font-bold text-lg">✕</button>
+  <!-- ========================================================= -->
+  <!-- 2. MAIN STORE (Hidden until Login / Signup)                -->
+  <!-- ========================================================= -->
+  <div id="main-store" class="hidden pb-24">
+
+    <!-- Urgency Announcement Bar with Live Countdown -->
+    <div class="bg-sky-500 text-black text-[11px] font-bold text-center py-1.5 px-3 tracking-wide">
+      PREPAID ONLY (NO COD) • Code <span class="underline">DRIP50</span> for ₹50 OFF • Drop ends in <span id="drop-timer" class="font-mono bg-black/15 px-1.5 py-0.5 rounded">14:59</span>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="sticky top-0 z-40 glass border-x-0 border-t-0">
+      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div class="text-xl font-black tracking-tight">
+          Prime<span class="text-sky-400">DRIP</span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="openOrders()" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium border border-white/10">
+            Orders
+          </button>
+          <button onclick="openSizeChart()" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium border border-white/10">
+            Sizes
+          </button>
+          <button onclick="openCart()" class="relative px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black text-xs font-bold flex items-center gap-1.5">
+            <span>Cart</span>
+            <span id="cart-badge" class="bg-black text-sky-400 text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <button onclick="logoutUser()" title="Logout" class="px-2 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-semibold border border-red-500/30">
+            Exit
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- User Greeting & Controls -->
+    <main class="max-w-6xl mx-auto px-4 pt-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+        <div>
+          <h1 class="text-xl md:text-2xl font-black">Streetwear &amp; Anime Drops</h1>
+          <p class="text-xs text-gray-400">Hi <span id="user-display" class="text-sky-400 font-semibold"></span> • No Return (Exchange only on wrong/damaged item with unboxing video)</p>
+        </div>
+
+        <!-- Search & Sort -->
+        <div class="flex gap-2 w-full md:w-auto">
+          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Search tees..." class="flex-1 md:w-56 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm outline-none focus:border-sky-400" />
+          <select id="sort-select" onchange="renderProducts()" class="px-3 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs text-gray-200 outline-none focus:border-sky-400">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
       </div>
 
+      <!-- Category Filter Pills -->
+      <div class="flex gap-2 overflow-x-auto pb-2 mb-5">
+        <button onclick="setCategory('All')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-sky-500 text-black whitespace-nowrap">All Drops</button>
+        <button onclick="setCategory('Anime')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">Anime</button>
+        <button onclick="setCategory('Oversized')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">Oversized</button>
+        <button onclick="setCategory('Minimal')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">Minimal</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 3. CART & PREPAID CHECKOUT DRAWER                          -->
+  <!-- ========================================================= -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-zinc-950 border-l border-white/10 h-full flex flex-col">
+      <div class="p-4 border-b border-white/10 flex items-center justify-between">
+        <h2 class="font-bold text-lg">Your Bag <span id="cart-count-title" class="text-sky-400 text-sm"></span></h2>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm">✕</button>
+      </div>
+
+      <!-- Cart Items -->
       <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
-      <div class="p-4 border-t border-amber-200 bg-white space-y-3">
-        <!-- Coupon -->
+      <!-- Promo + Totals + Prepaid Notice -->
+      <div class="p-4 border-t border-white/10 bg-black space-y-3">
         <div class="flex gap-2">
-          <input id="coupon-input" placeholder="Promo Code (e.g. DRIP10)" class="flex-1 rounded-xl border border-amber-300/70 px-3 py-2 text-xs uppercase" />
-          <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl border border-amber-400 text-xs font-bold text-amber-800 hover:bg-amber-50">Apply</button>
-        </div>
-        <p id="coupon-msg" class="text-[11px] font-semibold"></p>
-
-        <div class="text-xs space-y-1">
-          <div class="flex justify-between"><span>Subtotal</span><span id="subtotal-val">₹0</span></div>
-          <div class="flex justify-between text-emerald-700 font-semibold"><span>Discount</span><span id="discount-val">-₹0</span></div>
-          <div class="flex justify-between text-base font-extrabold pt-1 border-t border-amber-100"><span>Total Payable</span><span id="total-val" class="gold-text">₹0</span></div>
+          <input id="promo-input" type="text" placeholder="Promo code (DRIP50)" class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs uppercase outline-none focus:border-sky-400" />
+          <button onclick="applyPromo()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Apply</button>
         </div>
 
-        <button onclick="openCheckout()" class="gold-btn w-full py-3 rounded-xl font-bold text-sm">Proceed to UPI Checkout</button>
+        <div class="text-xs space-y-1 text-gray-300">
+          <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+          <div class="flex justify-between text-emerald-400"><span>Discount</span><span id="cart-discount">-₹0</span></div>
+          <div class="flex justify-between"><span>Shipping</span><span class="text-emerald-400 font-semibold">FREE</span></div>
+          <div class="flex justify-between text-base font-black text-white pt-2 border-t border-white/10">
+            <span>Total Payable (Prepaid)</span><span id="cart-total">₹0</span>
+          </div>
+        </div>
+
+        <button onclick="openCheckout()" id="checkout-btn" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-black font-bold text-sm transition">
+          Proceed to Prepaid Payment
+        </button>
+        <p class="text-[10px] text-center text-gray-500">No COD available • No Return Policy (Unboxing video required for damaged/wrong item exchange)</p>
       </div>
     </div>
   </div>
 
-  <!-- UPI Checkout Modal -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm px-4 py-6 overflow-y-auto">
-    <div class="glass bg-white/95 w-full max-w-md rounded-3xl p-6 relative">
-      <button onclick="closeCheckout()" class="absolute top-4 right-4 text-neutral-500 hover:text-black font-bold text-lg">✕</button>
-      <h2 class="text-xl font-extrabold">Prepaid UPI Checkout</h2>
-      <p id="co-summary" class="text-xs font-bold gold-text mb-3"></p>
-
-      <div class="rounded-2xl bg-amber-50/80 border border-amber-200 p-3 text-center mb-3">
-        <img src="/images/upi-qr.png" alt="UPI QR Code" class="w-36 h-36 mx-auto rounded-xl object-contain bg-white border border-amber-200"
-             onerror="this.style.display='none'; document.getElementById('qr-fallback').classList.remove('hidden');" />
-        <p id="qr-fallback" class="hidden text-xs text-amber-800 py-6 font-semibold">UPI QR Code coming soon</p>
-        <p class="text-[11px] text-neutral-600 mt-1">Pay exact amount & enter 12-digit UTR number below.</p>
+  <!-- ========================================================= -->
+  <!-- 4. PREPAID UPI CHECKOUT MODAL                              -->
+  <!-- ========================================================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full glass rounded-3xl p-6 space-y-4 my-auto">
+      <div class="flex justify-between items-center">
+        <h3 class="text-lg font-black">Prepaid UPI Checkout</h3>
+        <button onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-white/10 text-sm">✕</button>
       </div>
 
-      <form onsubmit="submitOrder(event)" class="space-y-2.5 text-sm">
-        <input id="c-name" required placeholder="Full Name" class="w-full rounded-xl border border-amber-300/60 bg-white px-3 py-2" />
-        <input id="c-phone" required placeholder="Phone Number" class="w-full rounded-xl border border-amber-300/60 bg-white px-3 py-2" />
-        <textarea id="c-address" rows="2" required placeholder="Full Delivery Address + Pin Code" class="w-full rounded-xl border border-amber-300/60 bg-white px-3 py-2"></textarea>
-        <input id="c-utr" required placeholder="UPI UTR / Transaction ID" class="w-full rounded-xl border border-amber-300/60 bg-white px-3 py-2" />
-        <p id="order-msg" class="text-xs font-semibold text-center"></p>
-        <button type="submit" class="gold-btn w-full py-3 rounded-xl font-bold transition">Confirm Prepaid Order</button>
+      <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/30 space-y-2.5">
+        <div class="flex items-center justify-between text-xs text-sky-200">
+          <div>
+            <div class="font-bold text-sky-400">UPI ID: 9870527126@mbk</div>
+            <div class="text-[11px] text-gray-300 mt-0.5">Pay exact <strong id="pay-amount" class="text-white">₹0</strong> using any UPI app</div>
+          </div>
+          <button onclick="copyUPI()" class="px-3 py-1.5 rounded-lg bg-sky-500 text-black font-bold text-[11px]">Copy</button>
+        </div>
+        <a id="upi-pay-link" href="upi://pay?pa=9870527126@mbk&pn=PrimeDRIP&cu=INR" class="block w-full text-center py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-bold text-xs transition">
+          Pay Now via UPI App (Auto-Fill Amount)
+        </a>
+      </div>
+
+      <form onsubmit="placePrepaidOrder(event)" class="space-y-3">
+        <input id="cust-name" type="text" placeholder="Receiver Full Name" required class="w-full p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs outline-none focus:border-sky-400" />
+        <input id="cust-phone" type="tel" pattern="[0-9]{10}" placeholder="10-Digit Mobile Number" required class="w-full p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs outline-none focus:border-sky-400" />
+        <textarea id="cust-address" rows="2" placeholder="Full Address with Landmark & Pincode" required class="w-full p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs outline-none focus:border-sky-400"></textarea>
+        
+        <div>
+          <label class="block text-[11px] font-bold text-emerald-400 mb-1">12-Digit UPI Transaction ID / UTR *</label>
+          <input id="cust-utr" type="text" pattern="[A-Za-z0-9]{12}" maxlength="12" placeholder="Enter exact 12-digit UTR number" required class="w-full p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-xs outline-none focus:border-emerald-400 font-mono" />
+          <p class="text-[10px] text-gray-400 mt-1">Prepaid only — NO COD. Orders without valid UTR will be rejected.</p>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-sm transition">
+          Confirm Prepaid Order
+        </button>
       </form>
     </div>
   </div>
 
-  <footer class="max-w-7xl mx-auto px-4 pb-10 text-center text-xs text-neutral-500">
-    <div class="glass rounded-2xl py-4 px-5">© 2026 <strong>PrimeDRIP</strong> • Crafted on Demand • India</div>
-  </footer>
+  <!-- ========================================================= -->
+  <!-- 5. PRODUCT QUICK-VIEW / ZOOM MODAL                         -->
+  <!-- ========================================================= -->
+  <div id="quickview-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="max-w-sm w-full glass rounded-3xl overflow-hidden">
+      <div class="relative bg-zinc-900">
+        <img id="qv-img" src="" class="w-full max-h-80 object-cover" />
+        <button onclick="closeQuickView()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/75 text-white text-sm">✕</button>
+      </div>
+      <div class="p-4 space-y-2.5">
+        <div class="flex justify-between items-start gap-2">
+          <div>
+            <h3 id="qv-name" class="font-bold text-base text-white"></h3>
+            <p id="qv-fabric" class="text-xs text-gray-400"></p>
+          </div>
+          <span id="qv-price" class="font-black text-lg text-sky-400"></span>
+        </div>
+        <div class="text-[11px] text-gray-300 bg-white/5 border border-white/10 rounded-xl p-2.5 space-y-1">
+          <div>• <strong>Fit:</strong> Relaxed / Drop-Shoulder</div>
+          <div>• <strong>Care:</strong> Cold wash inside-out</div>
+          <div>• <strong>Policy:</strong> Prepaid only. Exchange only on damaged/wrong item with unboxing video.</div>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button id="qv-share-btn" class="flex-1 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-xs">
+            Share on WhatsApp
+          </button>
+          <button onclick="closeQuickView()" class="px-4 py-2.5 rounded-xl bg-white/10 text-xs font-bold">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
+  <!-- ========================================================= -->
+  <!-- 6. MY ORDERS MODAL                                         -->
+  <!-- ========================================================= -->
+  <div id="orders-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="max-w-md w-full glass rounded-3xl p-5 max-h-[80vh] flex flex-col">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-bold text-base">My Orders</h3>
+        <button onclick="closeOrders()" class="w-7 h-7 rounded-full bg-white/10 text-xs">✕</button>
+      </div>
+      <div id="orders-list" class="overflow-y-auto space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 7. SIZE CHART MODAL                                        -->
+  <!-- ========================================================= -->
+  <div id="size-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full glass rounded-2xl p-5">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-bold text-base">Oversized Size Guide (Inches)</h3>
+        <button onclick="closeSizeChart()" class="w-7 h-7 rounded-full bg-white/10 text-xs">✕</button>
+      </div>
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="border-b border-white/15 text-sky-400">
+            <th class="py-2">Size</th><th class="py-2">Chest</th><th class="py-2">Length</th>
+          </tr>
+        </thead>
+        <tbody class="text-gray-300 divide-y divide-white/10">
+          <tr><td class="py-2 font-bold">M</td><td>40"</td><td>28"</td></tr>
+          <tr><td class="py-2 font-bold">L</td><td>42"</td><td>29"</td></tr>
+          <tr><td class="py-2 font-bold">XL</td><td>44"</td><td>30"</td></tr>
+          <tr><td class="py-2 font-bold">XXL</td><td>46"</td><td>31"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC                                           -->
+  <!-- ========================================================= -->
   <script>
-    let allProducts = [];
-    let activeCategory = "All";
-    let searchQuery = "";
-    let cart = JSON.parse(localStorage.getItem("pd_cart") || "[]");
-    let discountRate = 0;
-    let discountFlat = 0;
-    let qvProduct = null;
-    let qvSize = "M";
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Attack on Titan Eren Oversized Tee",
+        category: "Anime",
+        price: 599,
+        mrp: 999,
+        fabric: "240 GSM Oversized Cotton Blend",
+        stockTag: "Only 2 left",
+        image: "https://i.ibb.co/d9d2GdR/t4wa5-512.avif"
+      },
+      {
+        id: 2,
+        name: "Legendary 01 Leopard Jersey Tee",
+        category: "Oversized",
+        price: 499,
+        mrp: 899,
+        fabric: "Heavyweight Streetwear Jersey",
+        stockTag: "Selling fast",
+        image: "https://i.ibb.co/MknrmwGd/y5q4u-512.avif"
+      },
+      {
+        id: 3,
+        name: "Paris Colorblock Minimal Tee",
+        category: "Minimal",
+        price: 449,
+        mrp: 799,
+        fabric: "Soft-Touch Cotton Blend",
+        stockTag: "Only 3 left",
+        image: "https://i.ibb.co/cK7bZY4W/ytgsu-512.avif"
+      },
+      {
+        id: 4,
+        name: "Esteem Ink Marble Oversized Tee",
+        category: "Oversized",
+        price: 449,
+        mrp: 799,
+        fabric: "Drop-Shoulder Printed Tee",
+        stockTag: "Hot drop",
+        image: "https://i.ibb.co/0ywsxkHn/yrdmg-512.avif"
+      },
+      {
+        id: 5,
+        name: "King 66 Beige Street Jersey",
+        category: "Oversized",
+        price: 549,
+        mrp: 999,
+        fabric: "Retro Sports Streetwear Fit",
+        stockTag: "Only 2 left",
+        image: "https://i.ibb.co/XZn8q24Q/kxw8j-512.avif"
+      }
+    ];
 
-    async function loadProducts() {
-      try {
-        const res = await fetch("/api/products");
-        const data = await res.json();
-        allProducts = data.products || [];
-      } catch { allProducts = []; }
-      buildCategories();
-      applyFilters();
+    let isSignup = false;
+    let currentCategory = "All";
+    let cart = JSON.parse(localStorage.getItem("primedrip_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("primedrip_orders") || "[]");
+    let discount = 0;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.innerText = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    function simpleHash(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) {
+        h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
+      }
+      return "pd_" + Math.abs(h).toString(36);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && (e.key === "u" || e.key === "U" || e.key === "s" || e.key === "S")) {
+        e.preventDefault();
+      }
+    });
+
+    // Live 15-min countdown timer
+    let timerSeconds = 14 * 60 + 59;
+    setInterval(() => {
+      const el = document.getElementById("drop-timer");
+      if (!el) return;
+      if (timerSeconds > 0) timerSeconds--;
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      el.innerText = `${m}:${s}`;
+    }, 1000);
+
+    // Subtle live viewer fluctuation on gate
+    setInterval(() => {
+      const el = document.getElementById("gate-viewers");
+      if (!el) return;
+      el.innerText = 11 + Math.floor(Math.random() * 8);
+    }, 4500);
+
+    function togglePass() {
+      const input = document.getElementById("auth-pass");
+      input.type = input.type === "password" ? "text" : "password";
+    }
+
+    function toggleAuthMode() {
+      isSignup = !isSignup;
+      document.getElementById("auth-name").classList.toggle("hidden", !isSignup);
+      document.getElementById("auth-title").innerText = isSignup ? "Create PrimeDRIP Account" : "Welcome back";
+      document.getElementById("auth-subtitle").innerText = isSignup ? "Sign up to unlock all streetwear drops." : "Login to unlock the full streetwear store.";
+      document.getElementById("auth-submit-btn").innerText = isSignup ? "Sign Up & Unlock Store" : "Login & Unlock Store";
+      document.getElementById("auth-toggle-btn").innerText = isSignup ? "Already have an account? Login" : "New to PrimeDRIP? Create an account";
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("auth-name").value.trim();
+      const email = document.getElementById("auth-email").value.trim();
+      const pass = document.getElementById("auth-pass").value;
+
+      if (pass.length < 6) {
+        showToast("Password must be at least 6 characters!");
+        return;
+      }
+
+      const users = JSON.parse(localStorage.getItem("primedrip_users") || "{}");
+      const hashed = simpleHash(pass);
+
+      if (isSignup) {
+        if (users[email]) {
+          showToast("Account already exists! Please Login.");
+          toggleAuthMode();
+          return;
+        }
+        users[email] = { name: name || email, pass: hashed };
+        localStorage.setItem("primedrip_users", JSON.stringify(users));
+        localStorage.setItem("primedrip_session", JSON.stringify({ email, name: name || email }));
+        showToast("Account created! Store unlocked.");
+        unlockStore();
+      } else {
+        if (users[email] && users[email].pass !== hashed) {
+          showToast("Incorrect password!");
+          return;
+        }
+        const displayName = users[email] ? users[email].name : email;
+        localStorage.setItem("primedrip_session", JSON.stringify({ email, name: displayName }));
+        showToast("Welcome back! Store unlocked.");
+        unlockStore();
+      }
+    }
+
+    function unlockStore() {
+      const session = JSON.parse(localStorage.getItem("primedrip_session"));
+      if (!session) return;
+      document.getElementById("auth-gate").classList.add("hidden");
+      document.getElementById("main-store").classList.remove("hidden");
+      document.getElementById("user-display").innerText = session.name || session.email;
+      renderProducts();
       updateCartUI();
     }
 
-    function buildCategories() {
-      const cats = ["All", ...new Set(allProducts.map(p => p.category))];
-      const pills = document.getElementById("category-pills");
-      pills.innerHTML = "";
-      cats.forEach(c => {
-        const btn = document.createElement("button");
-        btn.textContent = c;
-        btn.className = `glass px-3.5 py-1.5 rounded-full text-xs font-bold transition ${c === activeCategory ? "pill-active" : "hover:bg-amber-100/70"}`;
-        btn.onclick = () => { activeCategory = c; buildCategories(); applyFilters(); };
-        pills.appendChild(btn);
+    function logoutUser() {
+      localStorage.removeItem("primedrip_session");
+      location.reload();
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const active = btn.innerText.includes(cat) || (cat === "All" && btn.innerText === "All Drops");
+        btn.className = active
+          ? "cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-sky-500 text-black whitespace-nowrap"
+          : "cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap";
       });
+      renderProducts();
     }
 
-    function syncSearch(val) {
-      searchQuery = val.trim().toLowerCase();
-      document.getElementById("search-desktop").value = val;
-      document.getElementById("search-mobile").value = val;
-      applyFilters();
+    function shareWhatsApp(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const text = `Check out *${p.name}* on PrimeDRIP!\nPrice: ₹${p.price} (MRP ₹${p.mrp})\nFabric: ${p.fabric}\nOrder here: ${location.href}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
     }
 
-    function applyFilters() {
-      let list = [...allProducts];
-      if (activeCategory !== "All") list = list.filter(p => p.category === activeCategory);
-      if (searchQuery) {
-        list = list.filter(p =>
-          (p.name || "").toLowerCase().includes(searchQuery) ||
-          (p.category || "").toLowerCase().includes(searchQuery) ||
-          (p.fabric || "").toLowerCase().includes(searchQuery)
-        );
-      }
+    function openQuickView(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("qv-img").src = p.image;
+      document.getElementById("qv-name").innerText = p.name;
+      document.getElementById("qv-fabric").innerText = p.fabric;
+      document.getElementById("qv-price").innerText = `₹${p.price}`;
+      document.getElementById("qv-share-btn").onclick = () => shareWhatsApp(id);
+      document.getElementById("quickview-modal").classList.remove("hidden");
+    }
+
+    function closeQuickView() {
+      document.getElementById("quickview-modal").classList.add("hidden");
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("search-input").value.toLowerCase();
       const sort = document.getElementById("sort-select").value;
+      let list = PRODUCTS.filter(p => {
+        const matchCat = currentCategory === "All" || p.category === currentCategory;
+        const matchQ = p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
       if (sort === "low") list.sort((a, b) => a.price - b.price);
       if (sort === "high") list.sort((a, b) => b.price - a.price);
 
-      document.getElementById("result-count").textContent = `${list.length} items`;
-      document.getElementById("empty-state").classList.toggle("hidden", list.length > 0);
-      renderProducts(list);
-    }
-
-    function renderProducts(list) {
       const grid = document.getElementById("product-grid");
-      grid.innerHTML = "";
-      list.forEach(p => {
-        const card = document.createElement("div");
-        card.className = "glass card-hover rounded-2xl sm:rounded-3xl p-2.5 sm:p-3.5 flex flex-col justify-between";
-        card.innerHTML = `
-          <div>
-            <div class="relative aspect-[3/4] rounded-xl sm:rounded-2xl overflow-hidden bg-amber-50 border border-amber-200/60 cursor-pointer" onclick='openQuickView(${JSON.stringify(p).replace(/'/g, "&apos;")})'>
-              <img src="${p.image_url}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
-              <span class="absolute top-2 left-2 bg-white/85 backdrop-blur px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold text-amber-900 border border-amber-200">${p.category}</span>
+      grid.innerHTML = list.map(p => `
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/5] bg-zinc-900 overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-sky-400 text-[10px] font-bold border border-white/10">
+              ${p.category}
+            </span>
+            <button type="button" onclick="event.stopPropagation(); shareWhatsApp(${p.id})" title="Share on WhatsApp" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-emerald-500 text-black font-black text-[11px] flex items-center justify-center shadow">
+              ↗
+            </button>
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-red-500/90 text-white text-[9px] font-black uppercase tracking-wide">
+              ${p.stockTag}
+            </span>
+          </div>
+          <div class="p-3 flex-1 flex flex-col justify-between gap-2">
+            <div class="cursor-pointer" onclick="openQuickView(${p.id})">
+              <h3 class="font-bold text-xs md:text-sm line-clamp-2 text-white">${p.name}</h3>
+              <p class="text-[10px] text-gray-400 mt-0.5">${p.fabric}</p>
             </div>
-            <h3 class="font-bold text-xs sm:text-sm leading-snug mt-2.5 line-clamp-1">${p.name}</h3>
-            <p class="text-[10px] sm:text-xs text-neutral-500 mt-0.5 line-clamp-1">${p.fabric}</p>
+            <div class="space-y-2">
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-black text-sky-400 text-sm md:text-base">₹${p.price}</span>
+                <span class="text-[11px] text-gray-500 line-through">₹${p.mrp}</span>
+              </div>
+              <div class="flex gap-1.5">
+                <select id="size-${p.id}" class="bg-zinc-900 border border-white/15 rounded-lg px-1.5 text-[11px] outline-none">
+                  <option>M</option><option selected>L</option><option>XL</option><option>XXL</option>
+                </select>
+                <button onclick="addToCart(${p.id})" class="flex-1 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-black font-bold text-[11px] transition">
+                  + Add
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="mt-3 pt-2.5 border-t border-amber-200/60 flex items-center justify-between gap-2">
-            <span class="text-sm sm:text-lg font-extrabold gold-text">₹${p.price}</span>
-            <button class="gold-btn px-2.5 sm:px-3.5 py-1.5 rounded-xl text-[10px] sm:text-xs font-bold transition" onclick='quickAdd(${JSON.stringify(p).replace(/'/g, "&apos;")})'>+ Bag</button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+        </div>
+      `).join("") || `<p class="col-span-full text-center text-gray-400 text-sm py-10">No products found.</p>`;
     }
 
-    function openQuickView(p) {
-      qvProduct = p; qvSize = "M";
-      document.getElementById("qv-img").src = p.image_url;
-      document.getElementById("qv-cat").textContent = p.category;
-      document.getElementById("qv-name").textContent = p.name;
-      document.getElementById("qv-fabric").textContent = p.fabric;
-      document.getElementById("qv-price").textContent = `₹${p.price}`;
-      const sizeBox = document.getElementById("qv-sizes");
-      sizeBox.innerHTML = "";
-      ["S","M","L","XL","XXL"].forEach(s => {
-        const b = document.createElement("button");
-        b.textContent = s;
-        b.className = `px-3 py-1.5 rounded-lg text-xs font-bold border ${s === qvSize ? "pill-active" : "border-amber-300 bg-white"}`;
-        b.onclick = () => { qvSize = s; [...sizeBox.children].forEach(c => c.className = "px-3 py-1.5 rounded-lg text-xs font-bold border border-amber-300 bg-white"); b.className = "px-3 py-1.5 rounded-lg text-xs font-bold border pill-active"; };
-        sizeBox.appendChild(b);
-      });
-      const m = document.getElementById("quick-modal");
-      m.classList.remove("hidden"); m.classList.add("flex");
-    }
-    function closeQuickView() { const m = document.getElementById("quick-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
-    function addFromQuickView() { addToCart(qvProduct, qvSize); closeQuickView(); openCart(); }
-    function quickAdd(p) { addToCart(p, "M"); openCart(); }
-
-    function addToCart(p, size) {
-      const existing = cart.find(i => i.id === p.id && i.size === size);
-      if (existing) existing.qty += 1;
-      else cart.push({ id: p.id, name: p.name, price: p.price, size, image_url: p.image_url, qty: 1 });
-      localStorage.setItem("pd_cart", JSON.stringify(cart));
-      updateCartUI();
+    function addToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      const size = document.getElementById(`size-${id}`).value;
+      const existing = cart.find(x => x.id === id && x.size === size);
+      if (existing) existing.qty++;
+      else cart.push({ ...p, size, qty: 1 });
+      saveCart();
+      showToast(`Added ${p.name} (${size})`);
     }
 
     function changeQty(idx, delta) {
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      localStorage.setItem("pd_cart", JSON.stringify(cart));
-      updateCartUI();
+      saveCart();
     }
 
-    function getTotals() {
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const discount = Math.min(subtotal, Math.round(subtotal * discountRate) + discountFlat);
-      return { subtotal, discount, total: Math.max(0, subtotal - discount) };
+    function saveCart() {
+      localStorage.setItem("primedrip_cart", JSON.stringify(cart));
+      updateCartUI();
     }
 
     function updateCartUI() {
-      document.getElementById("cart-count").textContent = cart.reduce((s, i) => s + i.qty, 0);
-      const box = document.getElementById("cart-items");
-      if (!cart.length) {
-        box.innerHTML = `<p class="text-center text-xs text-neutral-500 py-12">Your bag is empty. Add some drip!</p>`;
-      } else {
-        box.innerHTML = cart.map((item, idx) => `
-          <div class="glass rounded-2xl p-2.5 flex gap-3 items-center">
-            <img src="${item.image_url}" class="w-14 h-16 rounded-xl object-cover border border-amber-200" />
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-bold truncate">${item.name}</p>
-              <p class="text-[11px] text-neutral-500">Size: ${item.size} • ₹${item.price}</p>
+      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const appliedDisc = subtotal > 0 ? Math.min(discount, subtotal) : 0;
+      const finalTotal = Math.max(0, subtotal - appliedDisc);
+
+      document.getElementById("cart-badge").innerText = totalItems;
+      document.getElementById("cart-count-title").innerText = `(${totalItems})`;
+      document.getElementById("cart-subtotal").innerText = `₹${subtotal}`;
+      document.getElementById("cart-discount").innerText = `-₹${appliedDisc}`;
+      document.getElementById("cart-total").innerText = `₹${finalTotal}`;
+      document.getElementById("pay-amount").innerText = `₹${finalTotal}`;
+      document.getElementById("upi-pay-link").href = `upi://pay?pa=9870527126@mbk&pn=PrimeDRIP&am=${finalTotal}&cu=INR`;
+      document.getElementById("checkout-btn").disabled = cart.length === 0;
+      document.getElementById("checkout-btn").classList.toggle("opacity-50", cart.length === 0);
+
+      document.getElementById("cart-items").innerHTML = cart.length
+        ? cart.map((item, idx) => `
+          <div class="flex gap-3 p-2.5 rounded-2xl bg-white/5 border border-white/10">
+            <img src="${item.image}" class="w-14 h-16 rounded-xl object-cover" />
+            <div class="flex-1">
+              <div class="font-bold text-xs line-clamp-1">${item.name}</div>
+              <div class="text-[11px] text-gray-400">Size: ${item.size} • ₹${item.price}</div>
               <div class="flex items-center gap-2 mt-1.5">
-                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-lg border border-amber-300 text-xs font-bold">-</button>
+                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-md bg-white/10 text-xs font-bold">-</button>
                 <span class="text-xs font-bold">${item.qty}</span>
-                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-lg border border-amber-300 text-xs font-bold">+</button>
+                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-md bg-white/10 text-xs font-bold">+</button>
               </div>
             </div>
           </div>
-        `).join("");
-      }
-      const { subtotal, discount, total } = getTotals();
-      document.getElementById("subtotal-val").textContent = `₹${subtotal}`;
-      document.getElementById("discount-val").textContent = `-₹${discount}`;
-      document.getElementById("total-val").textContent = `₹${total}`;
+        `).join("")
+        : `<p class="text-center text-gray-500 text-xs py-12">Your bag is empty.</p>`;
     }
 
-    function applyCoupon() {
-      const code = document.getElementById("coupon-input").value.trim().toUpperCase();
-      const msg = document.getElementById("coupon-msg");
-      if (code === "DRIP10") {
-        discountRate = 0.10; discountFlat = 0;
-        msg.textContent = "10% OFF applied!"; msg.className = "text-[11px] font-semibold text-emerald-700";
-      } else if (code === "FIRST50") {
-        discountRate = 0; discountFlat = 50;
-        msg.textContent = "₹50 OFF applied!"; msg.className = "text-[11px] font-semibold text-emerald-700";
+    function applyPromo() {
+      const code = document.getElementById("promo-input").value.trim().toUpperCase();
+      if (code === "DRIP50") {
+        discount = 50;
+        showToast("₹50 OFF applied!");
       } else {
-        discountRate = 0; discountFlat = 0;
-        msg.textContent = "Invalid promo code. Try DRIP10 or FIRST50."; msg.className = "text-[11px] font-semibold text-red-600";
+        discount = 0;
+        showToast("Invalid promo code");
       }
       updateCartUI();
     }
 
-    function openCart() { const m = document.getElementById("cart-modal"); m.classList.remove("hidden"); m.classList.add("flex"); }
-    function closeCart() { const m = document.getElementById("cart-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function openCart() { document.getElementById("cart-modal").classList.remove("hidden"); }
+    function closeCart() { document.getElementById("cart-modal").classList.add("hidden"); }
+    function openSizeChart() { document.getElementById("size-modal").classList.remove("hidden"); }
+    function closeSizeChart() { document.getElementById("size-modal").classList.add("hidden"); }
     function openCheckout() {
-      if (!cart.length) return alert("Add at least 1 item to your bag!");
-      const { total } = getTotals();
-      const summary = cart.map(i => `${i.name} (${i.size} x${i.qty})`).join(", ");
-      document.getElementById("co-summary").textContent = `${summary} — Total ₹${total}`;
-      document.getElementById("order-msg").textContent = "";
+      if (!cart.length) return;
       closeCart();
-      const m = document.getElementById("checkout-modal"); m.classList.remove("hidden"); m.classList.add("flex");
+      document.getElementById("checkout-modal").classList.remove("hidden");
     }
-    function closeCheckout() { const m = document.getElementById("checkout-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+    function closeCheckout() { document.getElementById("checkout-modal").classList.add("hidden"); }
 
-    async function submitOrder(e) {
+    function openOrders() {
+      const listEl = document.getElementById("orders-list");
+      listEl.innerHTML = orders.length
+        ? orders.map(o => `
+          <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-1">
+            <div class="flex justify-between font-bold">
+              <span class="text-sky-400">#${o.id}</span>
+              <span class="text-emerald-400">${o.status}</span>
+            </div>
+            <div class="text-gray-300">Total: ₹${o.total} • UTR: <span class="font-mono">${o.utr}</span></div>
+            <div class="text-[10px] text-gray-500">${o.date}</div>
+          </div>
+        `).join("")
+        : `<p class="text-center text-gray-500 text-xs py-10">No orders placed yet.</p>`;
+      document.getElementById("orders-modal").classList.remove("hidden");
+    }
+    function closeOrders() { document.getElementById("orders-modal").classList.add("hidden"); }
+
+    function copyUPI() {
+      navigator.clipboard.writeText("9870527126@mbk");
+      showToast("UPI ID copied!");
+    }
+
+    function placePrepaidOrder(e) {
       e.preventDefault();
-      const msg = document.getElementById("order-msg");
-      msg.textContent = "Submitting order...";
-      const { total } = getTotals();
-      const productNames = cart.map(i => `${i.name} (${i.size} x${i.qty})`).join(" | ");
-      const sizes = cart.map(i => i.size).join(",");
-
-      const fd = new FormData();
-      fd.append("productName", productNames);
-      fd.append("amount", total);
-      fd.append("size", sizes);
-      fd.append("customerName", document.getElementById("c-name").value);
-      fd.append("phone", document.getElementById("c-phone").value);
-      fd.append("address", document.getElementById("c-address").value);
-      fd.append("utrNumber", document.getElementById("c-utr").value);
-
-      const res = await fetch("/api/orders", { method: "POST", body: fd });
-      const data = await res.json();
-      if (res.status === 401) {
-        msg.textContent = "Please login first! Redirecting...";
-        setTimeout(() => location.href = "/auth.html", 1200);
+      const utr = document.getElementById("cust-utr").value.trim();
+      if (utr.length !== 12) {
+        showToast("Enter valid 12-digit UTR number!");
         return;
       }
-      if (!res.ok) { msg.textContent = data.error || "Order failed"; return; }
-      cart = []; localStorage.setItem("pd_cart", "[]"); updateCartUI();
-      msg.textContent = `Order placed! Your ID: ${data.orderId}`;
+
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const total = Math.max(0, subtotal - Math.min(discount, subtotal));
+      const orderId = "PD" + Math.floor(100000 + Math.random() * 900000);
+
+      orders.unshift({
+        id: orderId,
+        utr,
+        total,
+        status: "Verifying Payment",
+        date: new Date().toLocaleString("en-IN")
+      });
+      localStorage.setItem("primedrip_orders", JSON.stringify(orders));
+
+      cart = [];
+      discount = 0;
+      saveCart();
+      closeCheckout();
+      showToast(`Order #${orderId} received! Verifying UTR.`);
+      alert(`Prepaid Order Placed!\n\nOrder ID: ${orderId}\nUTR: ${utr}\nAmount: ₹${total}\nUPI Paid To: 9870527126@mbk\n\nCheck status in "Orders" tab.`);
     }
 
-    loadProducts();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("primedrip_session")) {
+        unlockStore();
+      }
+    });
   </script>
 </body>
 </html>
