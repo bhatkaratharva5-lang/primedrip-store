@@ -7,330 +7,231 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
-    body {
-      background-color: #faf9f6;
-      color: #1c1917;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .gold-gradient {
-      background: linear-gradient(135deg, #d4af37 0%, #f3d678 50%, #b8860b 100%);
-    }
-    .gold-text {
-      background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #9a7009 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .gold-btn {
-      background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
-      color: #1c1917;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .gold-btn:hover {
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
-      transform: translateY(-1px);
-    }
-    .gold-btn:active {
-      transform: scale(0.98);
-    }
-    .card-white {
-      background: #ffffff;
-      border: 1px solid #e7e0c9;
-      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.08);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .card-white:hover {
-      border-color: #d4af37;
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.18);
-      transform: translateY(-2px);
-    }
-    img {
-      -webkit-user-drag: none;
-      user-select: none;
-    }
+    body { background: #faf9f6; color: #1c1917; font-family: system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .gold-gradient { background: linear-gradient(135deg, #d4af37 0%, #f3d678 50%, #b8860b 100%); }
+    .gold-text { background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #9a7009 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gold-btn { background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%); color: #1c1917; box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35); }
+    .gold-btn:active { transform: scale(0.97); }
+    .card-white { background: #fff; border: 1px solid #e7e0c9; box-shadow: 0 4px 16px rgba(212, 175, 55, 0.08); }
   </style>
 </head>
-<body class="min-h-screen overflow-x-hidden" oncontextmenu="return false;">
+<body class="min-h-screen overflow-x-hidden">
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-white border-2 border-[#d4af37] text-sm font-bold text-[#1c1917] shadow-2xl whitespace-nowrap"></div>
 
-  <!-- ========================================================= -->
-  <!-- TOP ANNOUNCEMENT BAR                                       -->
-  <!-- ========================================================= -->
-  <div class="gold-gradient text-[#1c1917] text-[11px] font-extrabold text-center py-2 px-3 tracking-wide shadow-sm">
+  <!-- Announcement Bar -->
+  <div class="gold-gradient text-[#1c1917] text-[11px] font-extrabold text-center py-2 px-3 tracking-wide">
     PREPAID ONLY (NO COD) • Code <span class="underline">DRIP50</span> for ₹50 OFF • Drop ends in <span id="drop-timer" class="font-mono bg-white/50 px-1.5 py-0.5 rounded">14:59</span>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- STICKY HEADER (Brand Name + Top Login/Signup Buttons)      -->
-  <!-- ========================================================= -->
+  <!-- Sticky Header -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e5d29c] shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <a href="#" class="text-2xl font-black tracking-tight text-[#1c1917]">
-        Prime<span class="gold-text">DRIP</span>
-      </a>
-
-      <!-- Guest Nav Buttons (Before Login) -->
+      <a href="#" class="text-2xl font-black tracking-tight text-[#1c1917]">Prime<span class="gold-text">DRIP</span></a>
       <div id="guest-nav" class="flex items-center gap-2">
-        <button onclick="openAuthModal(false)" class="px-3.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
-          Login
-        </button>
-        <button onclick="openAuthModal(true)" class="gold-btn px-3.5 py-1.5 rounded-lg text-xs font-black">
-          Sign Up
-        </button>
+        <button type="button" onclick="openAuthModal(false)" class="px-3.5 py-1.5 rounded-lg bg-[#fdf6df] text-xs font-bold border border-[#e5d29c]">Login</button>
+        <button type="button" onclick="openAuthModal(true)" class="gold-btn px-3.5 py-1.5 rounded-lg text-xs font-black">Sign Up</button>
       </div>
-
-      <!-- User Nav Buttons (After Login) -->
       <div id="user-nav" class="hidden flex items-center gap-1.5">
-        <button onclick="openOrders()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
-          Orders
+        <button type="button" onclick="openOrders()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] text-xs font-bold border border-[#e5d29c]">Orders</button>
+        <button type="button" onclick="openSizeChart()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] text-xs font-bold border border-[#e5d29c]">Sizes</button>
+        <button type="button" onclick="openCart()" class="gold-btn px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5">
+          <span>Cart</span><span id="cart-badge" class="bg-[#1c1917] text-[#f3d678] text-[10px] px-1.5 py-0.5 rounded-full">0</span>
         </button>
-        <button onclick="openSizeChart()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
-          Sizes
-        </button>
-        <button onclick="openCart()" class="gold-btn relative px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5">
-          <span>Cart</span>
-          <span id="cart-badge" class="bg-[#1c1917] text-[#f3d678] text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
-        </button>
-        <button onclick="logoutUser()" title="Logout" class="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200">
-          Exit
-        </button>
+        <button type="button" onclick="logoutUser()" class="px-2 py-1.5 rounded-lg bg-red-50 text-red-600 text-xs font-bold border border-red-200">Exit</button>
       </div>
     </div>
   </header>
 
-  <!-- ========================================================= -->
-  <!-- HERO / BRAND INFORMATION SECTION                           -->
-  <!-- ========================================================= -->
+  <!-- Hero -->
   <section class="max-w-6xl mx-auto px-4 pt-6 pb-4">
-    <div class="bg-gradient-to-br from-[#fffdf7] via-[#faf6e8] to-[#f4ebd0] border-2 border-[#e5d29c] rounded-3xl p-6 md:p-8 shadow-sm text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="bg-gradient-to-br from-[#fffdf7] via-[#faf6e8] to-[#f4ebd0] border-2 border-[#e5d29c] rounded-3xl p-6 text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="space-y-2 max-w-xl">
-        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-white text-[#9a7009] border border-[#e5d29c]">
-          Luxury Streetwear &amp; Anime Drops
-        </span>
-        <h1 class="text-2xl md:text-4xl font-black text-[#1c1917] leading-tight">
-          Wear the <span class="gold-text">PrimeDRIP</span> Vibe.
-        </h1>
-        <p class="text-xs md:text-sm text-stone-600">
-          Heavyweight oversized &amp; anime streetwear tees dispatched Pan-India. <strong>Prepaid Only (No COD)</strong> • Exchange only on wrong/damaged items with unboxing video.
-        </p>
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase bg-white text-[#9a7009] border border-[#e5d29c]">Luxury Streetwear &amp; Anime Drops</span>
+        <h1 class="text-2xl md:text-4xl font-black">Wear the <span class="gold-text">PrimeDRIP</span> Vibe.</h1>
+        <p class="text-xs md:text-sm text-stone-600">Heavyweight oversized &amp; anime streetwear tees. <strong>Prepaid Only (No COD)</strong> • Exchange only on wrong/damaged item with unboxing video.</p>
         <div id="hero-guest-cta" class="pt-2 flex flex-wrap justify-center md:justify-start gap-2">
-          <button onclick="openAuthModal(true)" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-black">
-            Sign Up to Unlock All Drops
-          </button>
-          <button onclick="openAuthModal(false)" class="px-5 py-2.5 rounded-xl bg-white border border-[#e5d29c] text-xs font-bold text-[#1c1917]">
-            Login
-          </button>
+          <button type="button" onclick="openAuthModal(true)" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-black">Sign Up to Unlock All Drops</button>
+          <button type="button" onclick="openAuthModal(false)" class="px-5 py-2.5 rounded-xl bg-white border border-[#e5d29c] text-xs font-bold">Login</button>
         </div>
-        <p id="hero-user-info" class="hidden text-xs font-bold text-[#9a7009] pt-1">
-          Welcome back, <span id="user-display"></span>! All drops &amp; prepaid checkout are unlocked.
-        </p>
-      </div>
-      <div class="flex gap-3 text-center text-[11px] font-bold text-[#1c1917]">
-        <div class="bg-white border border-[#e5d29c] rounded-2xl p-3 min-w-[85px] shadow-sm">
-          <div class="text-lg">🔒</div>
-          <div>Prepaid Only</div>
-        </div>
-        <div class="bg-white border border-[#e5d29c] rounded-2xl p-3 min-w-[85px] shadow-sm">
-          <div class="text-lg">⚡</div>
-          <div>Fast Dispatch</div>
-        </div>
-        <div class="bg-white border border-[#e5d29c] rounded-2xl p-3 min-w-[85px] shadow-sm">
-          <div class="text-lg">✨</div>
-          <div>Heavy Fit</div>
-        </div>
+        <p id="hero-user-info" class="hidden text-xs font-bold text-[#9a7009] pt-1">Welcome back, <span id="user-display"></span>! All drops unlocked.</p>
       </div>
     </div>
   </section>
 
-  <!-- ========================================================= -->
-  <!-- PRODUCTS SECTION                                           -->
-  <!-- ========================================================= -->
+  <!-- Products -->
   <main class="max-w-6xl mx-auto px-4 pt-3 pb-24">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
       <div>
-        <h2 class="text-xl font-black text-[#1c1917]">Products</h2>
-        <p id="products-subtitle" class="text-xs text-stone-500">
-          Previewing 1 trial product — Login / Sign Up to unlock full catalog &amp; ordering.
-        </p>
+        <h2 class="text-xl font-black">Products</h2>
+        <p id="products-subtitle" class="text-xs text-stone-500">Previewing 1 trial product — Login / Sign Up to unlock full catalog.</p>
       </div>
-
-      <!-- Search & Sort (Shown after Login) -->
-      <div id="catalog-controls" class="hidden flex gap-2 w-full md:w-auto">
-        <input id="search-input" type="text" oninput="renderProducts()" placeholder="Search tees..." class="flex-1 md:w-56 px-3.5 py-2 rounded-xl bg-white border border-[#e5d29c] text-sm outline-none focus:border-[#d4af37]" />
-        <select id="sort-select" onchange="renderProducts()" class="px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-xs font-semibold text-[#1c1917] outline-none focus:border-[#d4af37]">
-          <option value="featured">Featured</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
+      <div id="catalog-controls" class="hidden flex gap-2">
+        <input id="search-input" type="text" oninput="renderProducts()" placeholder="Search tees..." class="flex-1 md:w-52 px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-sm outline-none" />
+        <select id="sort-select" onchange="renderProducts()" class="px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-xs font-semibold outline-none">
+          <option value="featured">Featured</option><option value="low">Low to High</option><option value="high">High to Low</option>
         </select>
       </div>
     </div>
-
-    <!-- Category Filter Pills (Shown after Login) -->
     <div id="category-pills" class="hidden flex gap-2 overflow-x-auto pb-2 mb-5">
-      <button onclick="setCategory('All')" class="cat-btn gold-btn px-4 py-1.5 rounded-full text-xs font-black whitespace-nowrap">All Drops</button>
-      <button onclick="setCategory('Anime')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Anime</button>
-      <button onclick="setCategory('Oversized')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Oversized</button>
-      <button onclick="setCategory('Minimal')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Minimal</button>
+      <button type="button" onclick="setCategory('All')" class="cat-btn gold-btn px-4 py-1.5 rounded-full text-xs font-black">All Drops</button>
+      <button type="button" onclick="setCategory('Anime')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c]">Anime</button>
+      <button type="button" onclick="setCategory('Oversized')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c]">Oversized</button>
+      <button type="button" onclick="setCategory('Minimal')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c]">Minimal</button>
     </div>
-
-    <!-- Product Grid -->
     <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-
-    <!-- Guest Lock Banner below the single trial product -->
-    <div id="guest-lock-banner" class="mt-6 bg-white border-2 border-dashed border-[#d4af37] rounded-2xl p-6 text-center space-y-2 shadow-sm">
+    <div id="guest-lock-banner" class="mt-6 bg-white border-2 border-dashed border-[#d4af37] rounded-2xl p-6 text-center space-y-2">
       <div class="text-2xl">🔐</div>
-      <h3 class="font-black text-base text-[#1c1917]">Unlock All 5 Streetwear Drops</h3>
-      <p class="text-xs text-stone-500 max-w-md mx-auto">
-        Login or create a free account to see all products, add items to cart, apply promo code <strong>DRIP50</strong>, and place prepaid UPI orders.
-      </p>
+      <h3 class="font-black text-base">Unlock All 5 Streetwear Drops</h3>
+      <p class="text-xs text-stone-500">Login or sign up to unlock all products, promo code <strong>DRIP50</strong>, and prepaid UPI orders.</p>
       <div class="pt-2 flex justify-center gap-2">
-        <button onclick="openAuthModal(false)" class="px-5 py-2 rounded-xl bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold text-[#1c1917]">Login</button>
-        <button onclick="openAuthModal(true)" class="gold-btn px-5 py-2 rounded-xl text-xs font-black">Sign Up Free</button>
+        <button type="button" onclick="openAuthModal(false)" class="px-5 py-2 rounded-xl bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold">Login</button>
+        <button type="button" onclick="openAuthModal(true)" class="gold-btn px-5 py-2 rounded-xl text-xs font-black">Sign Up Free</button>
       </div>
     </div>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- LOGIN / SIGNUP POPUP MODAL (with Turnstile + Email OTP)    -->
-  <!-- ========================================================= -->
+  <!-- Auth Modal -->
   <div id="auth-modal" class="fixed inset-0 z-[70] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-3xl p-6 shadow-2xl relative">
-      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] font-bold text-xs">✕</button>
-      
+      <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] font-bold text-xs">✕</button>
       <div class="mb-4">
-        <div class="text-2xl font-black text-[#1c1917]">Prime<span class="gold-text">DRIP</span></div>
-        <h2 id="auth-title" class="text-lg font-bold mt-1 text-[#1c1917]">Login</h2>
+        <div class="text-2xl font-black">Prime<span class="gold-text">DRIP</span></div>
+        <h2 id="auth-title" class="text-lg font-bold mt-1">Login</h2>
         <p id="auth-subtitle" class="text-xs text-stone-500">Verify your email to unlock all products &amp; order.</p>
       </div>
-
       <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
-        <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
-        <input id="auth-email" type="email" placeholder="Gmail / Email Address" required class="w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
-        
+        <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-sm" />
+        <input id="auth-email" type="email" placeholder="Gmail / Email Address" required class="w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-sm" />
         <div class="relative">
-          <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" required class="w-full p-3 pr-12 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
+          <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" required class="w-full p-3 pr-12 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-sm" />
           <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#9a7009]">Show</button>
         </div>
-
-        <!-- Cloudflare Turnstile Widget -->
-        <div class="flex justify-center py-1">
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGZdVrQnA5kercriVLMCtsQgeZk" data-theme="light"></div>
-        </div>
-
-        <button id="auth-submit-btn" type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm">
-          Send OTP &amp; Unlock Store
-        </button>
+        <div class="flex justify-center py-1"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGZdVrQnA5kercriVLMCtsQgeZk" data-theme="light"></div></div>
+        <button id="auth-submit-btn" type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm">Send OTP &amp; Unlock Store</button>
       </form>
-
-      <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs font-semibold text-[#9a7009] hover:underline text-center w-full">
-        New to PrimeDRIP? Create an account
-      </button>
+      <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs font-semibold text-[#9a7009] text-center w-full">New to PrimeDRIP? Create an account</button>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- CART DRAWER                                                -->
-  <!-- ========================================================= -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-md bg-white border-l-2 border-[#d4af37] h-full flex flex-col shadow-2xl">
-      <div class="p-4 border-b border-[#efe4c4] flex items-center justify-between bg-[#fffdf7]">
-        <h2 class="font-black text-lg text-[#1c1917]">Your Bag <span id="cart-count-title" class="gold-text text-sm"></span></h2>
-        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] font-bold text-sm">✕</button>
+  <!-- Cart Drawer -->
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/50 flex justify-end">
+    <div class="w-full max-w-md bg-white border-l-2 border-[#d4af37] h-full flex flex-col">
+      <div class="p-4 border-b border-[#efe4c4] flex justify-between items-center bg-[#fffdf7]">
+        <h2 class="font-black text-lg">Your Bag <span id="cart-count-title" class="gold-text text-sm"></span></h2>
+        <button type="button" onclick="closeCart()" class="w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] font-bold">✕</button>
       </div>
-
       <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
-
       <div class="p-4 border-t border-[#efe4c4] bg-[#fffdf7] space-y-3">
         <div class="flex gap-2">
-          <input id="promo-input" type="text" placeholder="Promo code (DRIP50)" class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-xs uppercase outline-none focus:border-[#d4af37]" />
-          <button onclick="applyPromo()" class="px-4 py-2 rounded-xl bg-[#1c1917] text-[#f3d678] text-xs font-bold">Apply</button>
+          <input id="promo-input" type="text" placeholder="Promo code (DRIP50)" class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-xs uppercase" />
+          <button type="button" onclick="applyPromo()" class="px-4 py-2 rounded-xl bg-[#1c1917] text-[#f3d678] text-xs font-bold">Apply</button>
         </div>
-
         <div class="text-xs space-y-1 text-stone-600">
-          <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal" class="font-semibold">₹0</span></div>
+          <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
           <div class="flex justify-between text-emerald-700 font-semibold"><span>Discount</span><span id="cart-discount">-₹0</span></div>
-          <div class="flex justify-between"><span>Shipping</span><span class="text-emerald-700 font-bold">FREE</span></div>
-          <div class="flex justify-between text-base font-black text-[#1c1917] pt-2 border-t border-[#efe4c4]">
-            <span>Total Payable (Prepaid)</span><span id="cart-total" class="gold-text">₹0</span>
-          </div>
+          <div class="flex justify-between text-base font-black text-[#1c1917] pt-2 border-t border-[#efe4c4]"><span>Total (Prepaid)</span><span id="cart-total" class="gold-text">₹0</span></div>
         </div>
-
-        <button onclick="openCheckout()" id="checkout-btn" class="gold-btn w-full py-3 rounded-xl font-black text-sm">
-          Proceed to Prepaid Payment
-        </button>
-        <p class="text-[10px] text-center text-stone-500">No COD • Exchange only on wrong/damaged item with unboxing video</p>
+        <button type="button" onclick="openCheckout()" id="checkout-btn" class="gold-btn w-full py-3 rounded-xl font-black text-sm">Proceed to Prepaid Payment</button>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- PREPAID UPI CHECKOUT MODAL                                 -->
-  <!-- ========================================================= -->
-  <div id="checkout-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="max-w-md w-full bg-white border-2 border-[#d4af37] rounded-3xl p-6 space-y-4 my-auto shadow-2xl">
-      <div class="flex justify-between items-center">
-        <h3 class="text-lg font-black text-[#1c1917]">Prepaid UPI Checkout</h3>
-        <button onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] text-sm font-bold">✕</button>
-      </div>
-
-      <div class="p-3 rounded-2xl bg-[#fdf6df] border border-[#e5d29c] space-y-2.5">
+  <!-- Checkout Modal -->
+  <div id="checkout-modal" class="fixed inset-0 z-[60] hidden bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full bg-white border-2 border-[#d4af37] rounded-3xl p-6 space-y-4 my-auto">
+      <div class="flex justify-between items-center"><h3 class="text-lg font-black">Prepaid UPI Checkout</h3><button type="button" onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] font-bold">✕</button></div>
+      <div class="p-3 rounded-2xl bg-[#fdf6df] border border-[#e5d29c] space-y-2">
         <div class="flex items-center justify-between text-xs">
-          <div>
-            <div class="font-black text-[#9a7009]">UPI ID: 9870527126@mbk</div>
-            <div class="text-[11px] text-stone-600 mt-0.5">Pay exact <strong id="pay-amount" class="text-[#1c1917]">₹0</strong> using any UPI app</div>
-          </div>
-          <button onclick="copyUPI()" class="gold-btn px-3 py-1.5 rounded-lg font-black text-[11px]">Copy</button>
+          <div><div class="font-black text-[#9a7009]">UPI ID: 9870527126@mbk</div><div>Pay exact <strong id="pay-amount">₹0</strong></div></div>
+          <button type="button" onclick="copyUPI()" class="gold-btn px-3 py-1.5 rounded-lg font-black text-[11px]">Copy</button>
         </div>
-        <a id="upi-pay-link" href="upi://pay?pa=9870527126@mbk&pn=PrimeDRIP&cu=INR" class="block w-full text-center py-2.5 rounded-xl bg-[#1c1917] text-[#f3d678] font-bold text-xs shadow">
-          Pay Now via UPI App (Auto-Fill Amount)
-        </a>
+        <a id="upi-pay-link" href="upi://pay?pa=9870527126@mbk&pn=PrimeDRIP&cu=INR" class="block w-full text-center py-2.5 rounded-xl bg-[#1c1917] text-[#f3d678] font-bold text-xs">Pay via UPI App</a>
       </div>
-
-      <form onsubmit="placePrepaidOrder(event)" class="space-y-3">
-        <input id="cust-name" type="text" placeholder="Receiver Full Name" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs outline-none focus:border-[#d4af37]" />
-        <input id="cust-phone" type="tel" pattern="[0-9]{10}" placeholder="10-Digit Mobile Number" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs outline-none focus:border-[#d4af37]" />
-        <textarea id="cust-address" rows="2" placeholder="Full Address with Landmark & Pincode" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs outline-none focus:border-[#d4af37]"></textarea>
-        
-        <div>
-          <label class="block text-[11px] font-bold text-[#9a7009] mb-1">12-Digit UPI Transaction ID / UTR *</label>
-          <input id="cust-utr" type="text" pattern="[A-Za-z0-9]{12}" maxlength="12" placeholder="Enter exact 12-digit UTR number" required class="w-full p-2.5 rounded-xl bg-[#fdf6df] border border-[#d4af37] text-xs outline-none font-mono" />
-          <p class="text-[10px] text-stone-500 mt-1">Prepaid only — NO COD. Orders without valid UTR will be rejected.</p>
-        </div>
-
-        <button type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm">
-          Confirm Prepaid Order
-        </button>
+      <form onsubmit="placePrepaidOrder(event)" class="space-y-2.5">
+        <input id="cust-name" type="text" placeholder="Full Name" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs" />
+        <input id="cust-phone" type="tel" pattern="[0-9]{10}" placeholder="10-Digit Mobile" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs" />
+        <textarea id="cust-address" rows="2" placeholder="Full Address + Pincode" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs"></textarea>
+        <input id="cust-utr" type="text" pattern="[A-Za-z0-9]{12}" maxlength="12" placeholder="Exact 12-Digit UTR Number *" required class="w-full p-2.5 rounded-xl bg-[#fdf6df] border border-[#d4af37] text-xs font-mono" />
+        <button type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm">Confirm Prepaid Order</button>
       </form>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- PRODUCT QUICK-VIEW / ZOOM MODAL                            -->
-  <!-- ========================================================= -->
-  <div id="quickview-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-3xl overflow-hidden shadow-2xl">
-      <div class="relative bg-[#faf9f6]">
-        <img id="qv-img" src="" class="w-full max-h-80 object-cover" />
-        <button onclick="closeQuickView()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 border border-[#d4af37] text-[#1c1917] font-bold text-sm">✕</button>
+  <!-- Quick View / Orders / Size Modals -->
+  <div id="quickview-modal" class="fixed inset-0 z-[60] hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-3xl overflow-hidden">
+      <div class="relative"><img id="qv-img" src="" class="w-full max-h-80 object-cover" /><button type="button" onclick="closeQuickView()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white border border-[#d4af37] font-bold">✕</button></div>
+      <div class="p-4 space-y-2">
+        <div class="flex justify-between"><h3 id="qv-name" class="font-bold"></h3><span id="qv-price" class="gold-text font-black"></span></div>
+        <p id="qv-fabric" class="text-xs text-stone-500"></p>
+        <button type="button" id="qv-share-btn" class="gold-btn w-full py-2.5 rounded-xl font-black text-xs">Share on WhatsApp</button>
       </div>
-      <div class="p-4 space-y-2.5">
-        <div class="flex justify-between items-start gap-2">
-          <div>
-            <h3 id="qv-name" class="font-bold text-base text-[#1c1917]"></h3>
-            <p id="qv-fabric" class="text-xs text-stone-500"></p>
-          </div>
-          <span id="qv-price" class="gold-text font-black text-lg"></span>
-        </div>
-        <div class="text-[11px] text-stone-700 bg-[#fdf6df] border border-[#e5d29c] rounded-xl p-2.5 space-y-1">
-          <div>• <strong>Fit:</strong> Relaxed / Drop-Shoulder</div>
-          <div>• <strong>Care:</strong> Cold wash inside-out</div>
-          <div>• <strong>Policy:</strong> Prepaid only. Exchange only on damaged/wrong item with unboxing video.</div>
-        </div>
-        <div class="flex gap-2 pt-1">
-          <button id="qv-share-btn" class="gold-btn flex-1 py-2.5 rounded-xl font-black text-xs">
-            Share on WhatsApp
-          </button>
-          <button onclick="closeQuickView()" class="p
+    </div>
+  </div>
+  <div id="orders-modal" class="fixed inset-0 z-[60] hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white border-2 border-[#d4af37] rounded-3xl p-5 max-h-[80vh] flex flex-col">
+      <div class="flex justify-between mb-3"><h3 class="font-black">My Orders</h3><button type="button" onclick="closeOrders()" class="w-7 h-7 rounded-full bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold">✕</button></div>
+      <div id="orders-list" class="overflow-y-auto space-y-2"></div>
+    </div>
+  </div>
+  <div id="size-modal" class="fixed inset-0 z-[60] hidden bg-black/60 flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-2xl p-5">
+      <div class="flex justify-between mb-3"><h3 class="font-black">Size Guide (Inches)</h3><button type="button" onclick="closeSizeChart()" class="w-7 h-7 rounded-full bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold">✕</button></div>
+      <table class="w-full text-xs text-left"><tr class="border-b text-[#9a7009]"><th>Size</th><th>Chest</th><th>Length</th></tr><tr><td>M</td><td>40"</td><td>28"</td></tr><tr><td>L</td><td>42"</td><td>29"</td></tr><tr><td>XL</td><td>44"</td><td>30"</td></tr><tr><td>XXL</td><td>46"</td><td>31"</td></tr></table>
+    </div>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      { id: 1, name: "Attack on Titan Eren Oversized Tee", category: "Anime", price: 599, mrp: 999, fabric: "240 GSM Oversized Cotton", stockTag: "Only 2 left", image: "https://i.ibb.co/d9d2GdR/t4wa5-512.avif" },
+      { id: 2, name: "Legendary 01 Leopard Jersey Tee", category: "Oversized", price: 499, mrp: 899, fabric: "Heavyweight Streetwear Jersey", stockTag: "Selling fast", image: "https://i.ibb.co/MknrmwGd/y5q4u-512.avif" },
+      { id: 3, name: "Paris Colorblock Minimal Tee", category: "Minimal", price: 449, mrp: 799, fabric: "Soft-Touch Cotton Blend", stockTag: "Only 3 left", image: "https://i.ibb.co/cK7bZY4W/ytgsu-512.avif" },
+      { id: 4, name: "Esteem Ink Marble Oversized Tee", category: "Oversized", price: 449, mrp: 799, fabric: "Drop-Shoulder Printed Tee", stockTag: "Hot drop", image: "https://i.ibb.co/0ywsxkHn/yrdmg-512.avif" },
+      { id: 5, name: "King 66 Beige Street Jersey", category: "Oversized", price: 549, mrp: 999, fabric: "Retro Sports Fit", stockTag: "Only 2 left", image: "https://i.ibb.co/XZn8q24Q/kxw8j-512.avif" }
+    ];
+    let isSignup = false, currentCategory = "All", discount = 0;
+    let cart = JSON.parse(localStorage.getItem("primedrip_cart") || "[]");
+    let orders = JSON.parse(localStorage.getItem("primedrip_orders") || "[]");
+
+    const isLoggedIn = () => !!localStorage.getItem("primedrip_session");
+    const showToast = (msg) => { const el = document.getElementById("toast"); el.innerText = msg; el.classList.remove("hidden"); clearTimeout(window._t); window._t = setTimeout(() => el.classList.add("hidden"), 2500); };
+    const simpleHash = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (Math.imul(31, h) + s.charCodeAt(i)) | 0; return "pd_" + Math.abs(h).toString(36); };
+
+    let sec = 899;
+    setInterval(() => { const el = document.getElementById("drop-timer"); if (!el) return; if (sec > 0) sec--; el.innerText = `${String(Math.floor(sec/60)).padStart(2,"0")}:${String(sec%60).padStart(2,"0")}`; }, 1000);
+
+    function openAuthModal(mode = false) { isSignup = mode; syncAuthModalUI(); document.getElementById("auth-modal").classList.remove("hidden"); }
+    function closeAuthModal() { document.getElementById("auth-modal").classList.add("hidden"); }
+    function toggleAuthMode() { isSignup = !isSignup; syncAuthModalUI(); }
+    function togglePass() { const i = document.getElementById("auth-pass"); i.type = i.type === "password" ? "text" : "password"; }
+    function syncAuthModalUI() {
+      document.getElementById("auth-name").classList.toggle("hidden", !isSignup);
+      document.getElementById("auth-title").innerText = isSignup ? "Create Account" : "Login";
+      document.getElementById("auth-submit-btn").innerText = isSignup ? "Send OTP & Sign Up" : "Send OTP & Login";
+      document.getElementById("auth-toggle-btn").innerText = isSignup ? "Already have an account? Login" : "New to PrimeDRIP? Create an account";
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById("auth-name").value.trim();
+      const email = document.getElementById("auth-email").value.trim();
+      const pass = document.getElementById("auth-pass").value;
+      const turnstileToken = document.querySelector('[name="cf-turnstile-response"]')?.value || "";
+      if (!turnstileToken) return showToast("Complete the Turnstile check!");
+      if (pass.length < 6) return showToast("Password min 6 chars!");
+      const otp = String(Math.floor(100000 + Math.random() * 900000));
+      const btn = document.getElementById("auth-submit-btn");
+      btn.disabled = true; btn.innerText = "Sending OTP...";
+      try {
+        const res = await fetch("/api/send-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, otp, turnstileToken }) });
+        const data = await res.json();
+        if (!res.ok) { btn.disabled = false; syncAuthModalUI(); return showToast(data.error || "OTP failed"); }
+      } catch { btn.disabled = false; syncAuthModalUI(); return showToast("Network error"); }
+      btn.disabled = false; syncAuthModalUI();
+      const entered = prompt(`Enter 6-digit OTP sent to ${email}:`);
+      if (entered && entered.trim() === otp) {
+        const users = JSON.parse(localStorage.getItem("primedrip_users") || "{}");
+        users[email] = { name: name || email, pass: simpleHash(pass) };
+        localStorage.setItem("primedrip_users", JSON.stringify(users));
+        localStorage.setItem("
