@@ -23,11 +23,11 @@
     .gold-btn {
       background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
       color: #1c1917;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .gold-btn:hover {
-      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.5);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
       transform: translateY(-1px);
     }
     .gold-btn:active {
@@ -56,140 +56,178 @@
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-white border-2 border-[#d4af37] text-sm font-bold text-[#1c1917] shadow-2xl whitespace-nowrap"></div>
 
   <!-- ========================================================= -->
-  <!-- 1. AUTH GATE (White & Gold + Sirf 1 Trial Product)         -->
+  <!-- TOP ANNOUNCEMENT BAR                                       -->
   <!-- ========================================================= -->
-  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#fffdf7] via-[#faf6e8] to-[#f4ebd0]">
-    <div class="max-w-3xl w-full grid md:grid-cols-2 gap-6 bg-white border-2 border-[#e5d29c] rounded-3xl p-6 md:p-8 shadow-2xl">
-      
-      <!-- Single Trial Product Preview -->
-      <div class="flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-[#efe4c4] pb-6 md:pb-0 md:pr-6">
-        <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#fdf6df] text-[#9a7009] border border-[#e5d29c] mb-3">
-          Drop Preview • <span id="gate-viewers">14</span> Viewing
-        </span>
-        <img 
-          src="https://i.ibb.co/d9d2GdR/t4wa5-512.avif" 
-          alt="Attack on Titan Eren Oversized Tee" 
-          class="w-48 h-56 object-cover rounded-2xl shadow-lg mb-4 border-2 border-[#d4af37]"
-        />
-        <h3 class="font-bold text-lg text-[#1c1917]">Attack on Titan Eren Tee</h3>
-        <div class="flex items-center gap-2 mt-1">
-          <span class="gold-text font-extrabold text-xl">₹599</span>
-          <span class="text-stone-400 line-through text-sm">₹999</span>
-          <span class="text-[10px] font-bold bg-[#fdf6df] text-[#9a7009] border border-[#e5d29c] px-1.5 py-0.5 rounded">40% OFF</span>
-        </div>
-        <p class="text-xs text-stone-500 mt-2 max-w-[230px]">
-          Sign up or login to unlock all drops, cart, promo codes &amp; prepaid checkout.
-        </p>
-        <div class="mt-3 flex items-center gap-2 text-[11px] text-[#9a7009] font-semibold">
-          <span>🔒 Prepaid Only</span>
-          <span>•</span>
-          <span>⚡ Pan-India Dispatch</span>
-        </div>
-      </div>
+  <div class="gold-gradient text-[#1c1917] text-[11px] font-extrabold text-center py-2 px-3 tracking-wide shadow-sm">
+    PREPAID ONLY (NO COD) • Code <span class="underline">DRIP50</span> for ₹50 OFF • Drop ends in <span id="drop-timer" class="font-mono bg-white/50 px-1.5 py-0.5 rounded">14:59</span>
+  </div>
 
-      <!-- Login / Signup Form -->
-      <div class="flex flex-col justify-center">
-        <div class="mb-4">
-          <div class="text-3xl font-black tracking-tight text-[#1c1917]">
-            Prime<span class="gold-text">DRIP</span>
-          </div>
-          <h2 id="auth-title" class="text-lg font-bold mt-1 text-[#1c1917]">Welcome back</h2>
-          <p id="auth-subtitle" class="text-xs text-stone-500">Login to unlock the luxury streetwear store.</p>
-        </div>
+  <!-- ========================================================= -->
+  <!-- STICKY HEADER (Brand Name + Top Login/Signup Buttons)      -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e5d29c] shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Name -->
+      <a href="#" class="text-2xl font-black tracking-tight text-[#1c1917]">
+        Prime<span class="gold-text">DRIP</span>
+      </a>
 
-        <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
-          <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm text-[#1c1917]" />
-          <input id="auth-email" type="text" placeholder="Email or 10-digit Mobile" required class="w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm text-[#1c1917]" />
-          
-          <div class="relative">
-            <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" required class="w-full p-3 pr-12 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm text-[#1c1917]" />
-            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#9a7009] hover:text-[#1c1917]">
-              Show
-            </button>
-          </div>
-
-          <button id="auth-submit-btn" type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm tracking-wide">
-            Login &amp; Unlock Store
-          </button>
-        </form>
-
-        <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs font-semibold text-[#9a7009] hover:underline text-center w-full">
-          New to PrimeDRIP? Create an account
+      <!-- Guest Nav Buttons (Before Login) -->
+      <div id="guest-nav" class="flex items-center gap-2">
+        <button onclick="openAuthModal(false)" class="px-3.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
+          Login
+        </button>
+        <button onclick="openAuthModal(true)" class="gold-btn px-3.5 py-1.5 rounded-lg text-xs font-black">
+          Sign Up
         </button>
       </div>
 
+      <!-- User Nav Buttons (After Login) -->
+      <div id="user-nav" class="hidden flex items-center gap-1.5">
+        <button onclick="openOrders()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
+          Orders
+        </button>
+        <button onclick="openSizeChart()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
+          Sizes
+        </button>
+        <button onclick="openCart()" class="gold-btn relative px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5">
+          <span>Cart</span>
+          <span id="cart-badge" class="bg-[#1c1917] text-[#f3d678] text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="logoutUser()" title="Logout" class="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200">
+          Exit
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- HERO / BRAND INFORMATION SECTION                           -->
+  <!-- ========================================================= -->
+  <section class="max-w-6xl mx-auto px-4 pt-6 pb-4">
+    <div class="bg-gradient-to-br from-[#fffdf7] via-[#faf6e8] to-[#f4ebd0] border-2 border-[#e5d29c] rounded-3xl p-6 md:p-8 shadow-sm text-center md:text-left flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-white text-[#9a7009] border border-[#e5d29c]">
+          Luxury Streetwear &amp; Anime Drops
+        </span>
+        <h1 class="text-2xl md:text-4xl font-black text-[#1c1917] leading-tight">
+          Wear the <span class="gold-text">PrimeDRIP</span> Vibe.
+        </h1>
+        <p class="text-xs md:text-sm text-stone-600">
+          Heavyweight oversized &amp; anime streetwear tees dispatched Pan-India. <strong>100% Prepaid Only (No COD)</strong> • Exchange only on wrong/damaged items with unboxing video.
+        </p>
+        <div id="hero-guest-cta" class="pt-2 flex flex-wrap justify-center md:justify-start gap-2">
+          <button onclick="openAuthModal(true)" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-black">
+            Sign Up to Unlock All Drops
+          </button>
+          <button onclick="openAuthModal(false)" class="px-5 py-2.5 rounded-xl bg-white border border-[#e5d29c] text-xs font-bold text-[#1c1917]">
+            Login
+          </button>
+        </div>
+        <p id="hero-user-info" class="hidden text-xs font-bold text-[#9a7009] pt-1">
+          Welcome back, <span id="user-display"></span>! All drops &amp; prepaid checkout are unlocked.
+        </p>
+      </div>
+      <div class="flex gap-3 text-center text-[11px] font-bold text-[#1c1917]">
+        <div class="bg-white border border-[#e5d29c] rounded-2xl p-3 min-w-[85px] shadow-sm">
+          <div class="text-lg">🔒</div>
+          <div>Prepaid Only</div>
+        </div>
+        <div class="bg-white border border-[#e5d29c] rounded-2xl p-3 min-w-[85px] shadow-sm">
+          <div class="text-lg">⚡</div>
+          <div>Fast Dispatch</div>
+        </div>
+        <div class="bg-white border border-[#e5d29c] rounded-2xl p-3 min-w-[85px] shadow-sm">
+          <div class="text-lg">✨</div>
+          <div>Heavy Fit</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- PRODUCTS SECTION                                           -->
+  <!-- ========================================================= -->
+  <main class="max-w-6xl mx-auto px-4 pt-3 pb-24">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-xl font-black text-[#1c1917]">Products</h2>
+        <p id="products-subtitle" class="text-xs text-stone-500">
+          Previewing 1 trial product — Login / Sign Up to unlock full catalog &amp; ordering.
+        </p>
+      </div>
+
+      <!-- Search & Sort (Shown after Login) -->
+      <div id="catalog-controls" class="hidden flex gap-2 w-full md:w-auto">
+        <input id="search-input" type="text" oninput="renderProducts()" placeholder="Search tees..." class="flex-1 md:w-56 px-3.5 py-2 rounded-xl bg-white border border-[#e5d29c] text-sm outline-none focus:border-[#d4af37]" />
+        <select id="sort-select" onchange="renderProducts()" class="px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-xs font-semibold text-[#1c1917] outline-none focus:border-[#d4af37]">
+          <option value="featured">Featured</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Filter Pills (Shown after Login) -->
+    <div id="category-pills" class="hidden flex gap-2 overflow-x-auto pb-2 mb-5">
+      <button onclick="setCategory('All')" class="cat-btn gold-btn px-4 py-1.5 rounded-full text-xs font-black whitespace-nowrap">All Drops</button>
+      <button onclick="setCategory('Anime')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Anime</button>
+      <button onclick="setCategory('Oversized')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Oversized</button>
+      <button onclick="setCategory('Minimal')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Minimal</button>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+
+    <!-- Guest Lock Banner below the single trial product -->
+    <div id="guest-lock-banner" class="mt-6 bg-white border-2 border-dashed border-[#d4af37] rounded-2xl p-6 text-center space-y-2 shadow-sm">
+      <div class="text-2xl">🔐</div>
+      <h3 class="font-black text-base text-[#1c1917]">Unlock All 5 Streetwear Drops</h3>
+      <p class="text-xs text-stone-500 max-w-md mx-auto">
+        Login or create a free account to see all products, add items to cart, apply promo code <strong>DRIP50</strong>, and place prepaid UPI orders.
+      </p>
+      <div class="pt-2 flex justify-center gap-2">
+        <button onclick="openAuthModal(false)" class="px-5 py-2 rounded-xl bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold text-[#1c1917]">Login</button>
+        <button onclick="openAuthModal(true)" class="gold-btn px-5 py-2 rounded-xl text-xs font-black">Sign Up Free</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- LOGIN / SIGNUP POPUP MODAL                                 -->
+  <!-- ========================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-[70] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-3xl p-6 shadow-2xl relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] font-bold text-xs">✕</button>
+      
+      <div class="mb-4">
+        <div class="text-2xl font-black text-[#1c1917]">Prime<span class="gold-text">DRIP</span></div>
+        <h2 id="auth-title" class="text-lg font-bold mt-1 text-[#1c1917]">Login</h2>
+        <p id="auth-subtitle" class="text-xs text-stone-500">Login to unlock all products &amp; order.</p>
+      </div>
+
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+        <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
+        <input id="auth-email" type="text" placeholder="Email or 10-digit Mobile" required class="w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
+        
+        <div class="relative">
+          <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" required class="w-full p-3 pr-12 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
+          <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#9a7009]">Show</button>
+        </div>
+
+        <button id="auth-submit-btn" type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm">
+          Login &amp; Unlock Store
+        </button>
+      </form>
+
+      <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs font-semibold text-[#9a7009] hover:underline text-center w-full">
+        New to PrimeDRIP? Create an account
+      </button>
     </div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- 2. MAIN STORE (Golden & White Luxury Theme)                -->
-  <!-- ========================================================= -->
-  <div id="main-store" class="hidden pb-24">
-
-    <!-- Gold Urgency Announcement Bar -->
-    <div class="gold-gradient text-[#1c1917] text-[11px] font-extrabold text-center py-2 px-3 tracking-wide shadow-sm">
-      PREPAID ONLY (NO COD) • Code <span class="underline">DRIP50</span> for ₹50 OFF • Drop ends in <span id="drop-timer" class="font-mono bg-white/50 px-1.5 py-0.5 rounded">14:59</span>
-    </div>
-
-    <!-- Sticky White & Gold Navbar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e5d29c] shadow-sm">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <div class="text-xl font-black tracking-tight text-[#1c1917]">
-          Prime<span class="gold-text">DRIP</span>
-        </div>
-
-        <div class="flex items-center gap-1.5">
-          <button onclick="openOrders()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
-            Orders
-          </button>
-          <button onclick="openSizeChart()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
-            Sizes
-          </button>
-          <button onclick="openCart()" class="gold-btn relative px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5">
-            <span>Cart</span>
-            <span id="cart-badge" class="bg-[#1c1917] text-[#f3d678] text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
-          </button>
-          <button onclick="logoutUser()" title="Logout" class="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200">
-            Exit
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- User Greeting & Controls -->
-    <main class="max-w-6xl mx-auto px-4 pt-5">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
-        <div>
-          <h1 class="text-xl md:text-2xl font-black text-[#1c1917]">Streetwear &amp; Anime Drops</h1>
-          <p class="text-xs text-stone-500">Hi <span id="user-display" class="text-[#9a7009] font-bold"></span> • No Return (Exchange only on wrong/damaged item with unboxing video)</p>
-        </div>
-
-        <!-- Search & Sort -->
-        <div class="flex gap-2 w-full md:w-auto">
-          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Search tees..." class="flex-1 md:w-56 px-3.5 py-2 rounded-xl bg-white border border-[#e5d29c] text-sm outline-none focus:border-[#d4af37]" />
-          <select id="sort-select" onchange="renderProducts()" class="px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-xs font-semibold text-[#1c1917] outline-none focus:border-[#d4af37]">
-            <option value="featured">Featured</option>
-            <option value="low">Price: Low to High</option>
-            <option value="high">Price: High to Low</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Category Filter Pills -->
-      <div class="flex gap-2 overflow-x-auto pb-2 mb-5">
-        <button onclick="setCategory('All')" class="cat-btn gold-btn px-4 py-1.5 rounded-full text-xs font-black whitespace-nowrap">All Drops</button>
-        <button onclick="setCategory('Anime')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Anime</button>
-        <button onclick="setCategory('Oversized')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Oversized</button>
-        <button onclick="setCategory('Minimal')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Minimal</button>
-      </div>
-
-      <!-- Product Grid -->
-      <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
-    </main>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- 3. CART DRAWER                                             -->
+  <!-- CART DRAWER                                                -->
   <!-- ========================================================= -->
   <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex justify-end">
     <div class="w-full max-w-md bg-white border-l-2 border-[#d4af37] h-full flex flex-col shadow-2xl">
@@ -224,7 +262,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 4. PREPAID UPI CHECKOUT MODAL                              -->
+  <!-- PREPAID UPI CHECKOUT MODAL                                 -->
   <!-- ========================================================= -->
   <div id="checkout-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="max-w-md w-full bg-white border-2 border-[#d4af37] rounded-3xl p-6 space-y-4 my-auto shadow-2xl">
@@ -265,7 +303,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 5. PRODUCT QUICK-VIEW / ZOOM MODAL                         -->
+  <!-- PRODUCT QUICK-VIEW / ZOOM MODAL                            -->
   <!-- ========================================================= -->
   <div id="quickview-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-3xl overflow-hidden shadow-2xl">
@@ -297,7 +335,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 6. MY ORDERS MODAL                                         -->
+  <!-- MY ORDERS MODAL                                            -->
   <!-- ========================================================= -->
   <div id="orders-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-white border-2 border-[#d4af37] rounded-3xl p-5 max-h-[80vh] flex flex-col shadow-2xl">
@@ -310,7 +348,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 7. SIZE CHART MODAL                                        -->
+  <!-- SIZE CHART MODAL                                           -->
   <!-- ========================================================= -->
   <div id="size-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-2xl p-5 shadow-2xl">
@@ -397,6 +435,10 @@
     let orders = JSON.parse(localStorage.getItem("primedrip_orders") || "[]");
     let discount = 0;
 
+    function isLoggedIn() {
+      return !!localStorage.getItem("primedrip_session");
+    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.innerText = msg;
@@ -429,24 +471,33 @@
       el.innerText = `${m}:${s}`;
     }, 1000);
 
-    setInterval(() => {
-      const el = document.getElementById("gate-viewers");
-      if (!el) return;
-      el.innerText = 11 + Math.floor(Math.random() * 8);
-    }, 4500);
+    // AUTH MODAL CONTROLS
+    function openAuthModal(signupMode = false) {
+      isSignup = signupMode;
+      syncAuthModalUI();
+      document.getElementById("auth-modal").classList.remove("hidden");
+    }
 
-    function togglePass() {
-      const input = document.getElementById("auth-pass");
-      input.type = input.type === "password" ? "text" : "password";
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
     }
 
     function toggleAuthMode() {
       isSignup = !isSignup;
+      syncAuthModalUI();
+    }
+
+    function syncAuthModalUI() {
       document.getElementById("auth-name").classList.toggle("hidden", !isSignup);
-      document.getElementById("auth-title").innerText = isSignup ? "Create PrimeDRIP Account" : "Welcome back";
-      document.getElementById("auth-subtitle").innerText = isSignup ? "Sign up to unlock all streetwear drops." : "Login to unlock the luxury streetwear store.";
+      document.getElementById("auth-title").innerText = isSignup ? "Create Account" : "Login";
+      document.getElementById("auth-subtitle").innerText = isSignup ? "Sign up to unlock all 5 products & ordering." : "Login to unlock all products & place orders.";
       document.getElementById("auth-submit-btn").innerText = isSignup ? "Sign Up & Unlock Store" : "Login & Unlock Store";
       document.getElementById("auth-toggle-btn").innerText = isSignup ? "Already have an account? Login" : "New to PrimeDRIP? Create an account";
+    }
+
+    function togglePass() {
+      const input = document.getElementById("auth-pass");
+      input.type = input.type === "password" ? "text" : "password";
     }
 
     function handleAuthSubmit(e) {
@@ -466,14 +517,14 @@
       if (isSignup) {
         if (users[email]) {
           showToast("Account already exists! Please Login.");
-          toggleAuthMode();
+          isSignup = false;
+          syncAuthModalUI();
           return;
         }
         users[email] = { name: name || email, pass: hashed };
         localStorage.setItem("primedrip_users", JSON.stringify(users));
         localStorage.setItem("primedrip_session", JSON.stringify({ email, name: name || email }));
         showToast("Account created! Store unlocked.");
-        unlockStore();
       } else {
         if (users[email] && users[email].pass !== hashed) {
           showToast("Incorrect password!");
@@ -482,23 +533,37 @@
         const displayName = users[email] ? users[email].name : email;
         localStorage.setItem("primedrip_session", JSON.stringify({ email, name: displayName }));
         showToast("Welcome back! Store unlocked.");
-        unlockStore();
       }
-    }
 
-    function unlockStore() {
-      const session = JSON.parse(localStorage.getItem("primedrip_session"));
-      if (!session) return;
-      document.getElementById("auth-gate").classList.add("hidden");
-      document.getElementById("main-store").classList.remove("hidden");
-      document.getElementById("user-display").innerText = session.name || session.email;
-      renderProducts();
-      updateCartUI();
+      closeAuthModal();
+      syncPageState();
     }
 
     function logoutUser() {
       localStorage.removeItem("primedrip_session");
       location.reload();
+    }
+
+    function syncPageState() {
+      const logged = isLoggedIn();
+      document.getElementById("guest-nav").classList.toggle("hidden", logged);
+      document.getElementById("user-nav").classList.toggle("hidden", !logged);
+      document.getElementById("hero-guest-cta").classList.toggle("hidden", logged);
+      document.getElementById("hero-user-info").classList.toggle("hidden", !logged);
+      document.getElementById("catalog-controls").classList.toggle("hidden", !logged);
+      document.getElementById("category-pills").classList.toggle("hidden", !logged);
+      document.getElementById("guest-lock-banner").classList.toggle("hidden", logged);
+
+      if (logged) {
+        const session = JSON.parse(localStorage.getItem("primedrip_session"));
+        document.getElementById("user-display").innerText = session.name || session.email;
+        document.getElementById("products-subtitle").innerText = "Showing all 5 streetwear & anime drops.";
+      } else {
+        document.getElementById("products-subtitle").innerText = "Previewing 1 trial product — Login / Sign Up to unlock full catalog & ordering.";
+      }
+
+      renderProducts();
+      updateCartUI();
     }
 
     function setCategory(cat) {
@@ -535,16 +600,20 @@
     }
 
     function renderProducts() {
-      const q = document.getElementById("search-input").value.toLowerCase();
-      const sort = document.getElementById("sort-select").value;
-      let list = PRODUCTS.filter(p => {
-        const matchCat = currentCategory === "All" || p.category === currentCategory;
-        const matchQ = p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      const logged = isLoggedIn();
+      let list = logged ? [...PRODUCTS] : [PRODUCTS[0]]; // Guest sees ONLY 1 trial product
 
-      if (sort === "low") list.sort((a, b) => a.price - b.price);
-      if (sort === "high") list.sort((a, b) => b.price - a.price);
+      if (logged) {
+        const q = document.getElementById("search-input").value.toLowerCase();
+        const sort = document.getElementById("sort-select").value;
+        list = list.filter(p => {
+          const matchCat = currentCategory === "All" || p.category === currentCategory;
+          const matchQ = p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        if (sort === "low") list.sort((a, b) => a.price - b.price);
+        if (sort === "high") list.sort((a, b) => b.price - a.price);
+      }
 
       const grid = document.getElementById("product-grid");
       grid.innerHTML = list.map(p => `
@@ -552,7 +621,7 @@
           <div class="relative aspect-[4/5] bg-[#faf6e8] overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
             <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
             <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white/95 text-[#9a7009] text-[10px] font-black border border-[#e5d29c]">
-              ${p.category}
+              ${logged ? p.category : 'Trial Preview'}
             </span>
             <button type="button" onclick="event.stopPropagation(); shareWhatsApp(${p.id})" title="Share on WhatsApp" class="gold-btn absolute top-2 right-2 w-7 h-7 rounded-full font-black text-[11px] flex items-center justify-center">
               ↗
@@ -576,7 +645,7 @@
                   <option>M</option><option selected>L</option><option>XL</option><option>XXL</option>
                 </select>
                 <button onclick="addToCart(${p.id})" class="gold-btn flex-1 py-2 rounded-lg font-black text-[11px]">
-                  + Add
+                  ${logged ? '+ Add' : 'Login to Order'}
                 </button>
               </div>
             </div>
@@ -586,6 +655,11 @@
     }
 
     function addToCart(id) {
+      if (!isLoggedIn()) {
+        showToast("Please Login or Sign Up to order!");
+        openAuthModal(false);
+        return;
+      }
       const p = PRODUCTS.find(x => x.id === id);
       const size = document.getElementById(`size-${id}`).value;
       const existing = cart.find(x => x.id === id && x.size === size);
@@ -657,6 +731,7 @@
     function openSizeChart() { document.getElementById("size-modal").classList.remove("hidden"); }
     function closeSizeChart() { document.getElementById("size-modal").classList.add("hidden"); }
     function openCheckout() {
+      if (!isLoggedIn()) { openAuthModal(false); return; }
       if (!cart.length) return;
       closeCart();
       document.getElementById("checkout-modal").classList.remove("hidden");
@@ -688,6 +763,7 @@
 
     function placePrepaidOrder(e) {
       e.preventDefault();
+      if (!isLoggedIn()) { openAuthModal(false); return; }
       const utr = document.getElementById("cust-utr").value.trim();
       if (utr.length !== 12) {
         showToast("Enter valid 12-digit UTR number!");
@@ -716,9 +792,7 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      if (localStorage.getItem("primedrip_session")) {
-        unlockStore();
-      }
+      syncPageState();
     });
   </script>
 </body>
