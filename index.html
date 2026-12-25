@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>PrimeDRIP | Luxury Streetwear & Anime Drops</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     body {
       background-color: #faf9f6;
@@ -67,7 +68,6 @@
   <!-- ========================================================= -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e5d29c] shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <!-- Brand Name -->
       <a href="#" class="text-2xl font-black tracking-tight text-[#1c1917]">
         Prime<span class="gold-text">DRIP</span>
       </a>
@@ -114,7 +114,7 @@
           Wear the <span class="gold-text">PrimeDRIP</span> Vibe.
         </h1>
         <p class="text-xs md:text-sm text-stone-600">
-          Heavyweight oversized &amp; anime streetwear tees dispatched Pan-India. <strong>100% Prepaid Only (No COD)</strong> • Exchange only on wrong/damaged items with unboxing video.
+          Heavyweight oversized &amp; anime streetwear tees dispatched Pan-India. <strong>Prepaid Only (No COD)</strong> • Exchange only on wrong/damaged items with unboxing video.
         </p>
         <div id="hero-guest-cta" class="pt-2 flex flex-wrap justify-center md:justify-start gap-2">
           <button onclick="openAuthModal(true)" class="gold-btn px-5 py-2.5 rounded-xl text-xs font-black">
@@ -194,7 +194,7 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- LOGIN / SIGNUP POPUP MODAL                                 -->
+  <!-- LOGIN / SIGNUP POPUP MODAL (with Turnstile + Email OTP)    -->
   <!-- ========================================================= -->
   <div id="auth-modal" class="fixed inset-0 z-[70] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-3xl p-6 shadow-2xl relative">
@@ -203,20 +203,25 @@
       <div class="mb-4">
         <div class="text-2xl font-black text-[#1c1917]">Prime<span class="gold-text">DRIP</span></div>
         <h2 id="auth-title" class="text-lg font-bold mt-1 text-[#1c1917]">Login</h2>
-        <p id="auth-subtitle" class="text-xs text-stone-500">Login to unlock all products &amp; order.</p>
+        <p id="auth-subtitle" class="text-xs text-stone-500">Verify your email to unlock all products &amp; order.</p>
       </div>
 
       <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
         <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
-        <input id="auth-email" type="text" placeholder="Email or 10-digit Mobile" required class="w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
+        <input id="auth-email" type="email" placeholder="Gmail / Email Address" required class="w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
         
         <div class="relative">
           <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" required class="w-full p-3 pr-12 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm" />
           <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#9a7009]">Show</button>
         </div>
 
+        <!-- Cloudflare Turnstile Widget -->
+        <div class="flex justify-center py-1">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGZdVrQnA5kercriVLMCtsQgeZk" data-theme="light"></div>
+        </div>
+
         <button id="auth-submit-btn" type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm">
-          Login &amp; Unlock Store
+          Send OTP &amp; Unlock Store
         </button>
       </form>
 
@@ -328,472 +333,4 @@
           <button id="qv-share-btn" class="gold-btn flex-1 py-2.5 rounded-xl font-black text-xs">
             Share on WhatsApp
           </button>
-          <button onclick="closeQuickView()" class="px-4 py-2.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-bold">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MY ORDERS MODAL                                            -->
-  <!-- ========================================================= -->
-  <div id="orders-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-white border-2 border-[#d4af37] rounded-3xl p-5 max-h-[80vh] flex flex-col shadow-2xl">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="font-black text-base text-[#1c1917]">My Orders</h3>
-        <button onclick="closeOrders()" class="w-7 h-7 rounded-full bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold">✕</button>
-      </div>
-      <div id="orders-list" class="overflow-y-auto space-y-2.5 flex-1"></div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- SIZE CHART MODAL                                           -->
-  <!-- ========================================================= -->
-  <div id="size-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-2xl p-5 shadow-2xl">
-      <div class="flex justify-between items-center mb-3">
-        <h3 class="font-black text-base text-[#1c1917]">Oversized Size Guide (Inches)</h3>
-        <button onclick="closeSizeChart()" class="w-7 h-7 rounded-full bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold">✕</button>
-      </div>
-      <table class="w-full text-xs text-left border-collapse">
-        <thead>
-          <tr class="border-b-2 border-[#e5d29c] text-[#9a7009]">
-            <th class="py-2">Size</th><th class="py-2">Chest</th><th class="py-2">Length</th>
-          </tr>
-        </thead>
-        <tbody class="text-stone-700 divide-y divide-[#efe4c4]">
-          <tr><td class="py-2 font-bold">M</td><td>40"</td><td>28"</td></tr>
-          <tr><td class="py-2 font-bold">L</td><td>42"</td><td>29"</td></tr>
-          <tr><td class="py-2 font-bold">XL</td><td>44"</td><td>30"</td></tr>
-          <tr><td class="py-2 font-bold">XXL</td><td>46"</td><td>31"</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC                                           -->
-  <!-- ========================================================= -->
-  <script>
-    const PRODUCTS = [
-      {
-        id: 1,
-        name: "Attack on Titan Eren Oversized Tee",
-        category: "Anime",
-        price: 599,
-        mrp: 999,
-        fabric: "240 GSM Oversized Cotton Blend",
-        stockTag: "Only 2 left",
-        image: "https://i.ibb.co/d9d2GdR/t4wa5-512.avif"
-      },
-      {
-        id: 2,
-        name: "Legendary 01 Leopard Jersey Tee",
-        category: "Oversized",
-        price: 499,
-        mrp: 899,
-        fabric: "Heavyweight Streetwear Jersey",
-        stockTag: "Selling fast",
-        image: "https://i.ibb.co/MknrmwGd/y5q4u-512.avif"
-      },
-      {
-        id: 3,
-        name: "Paris Colorblock Minimal Tee",
-        category: "Minimal",
-        price: 449,
-        mrp: 799,
-        fabric: "Soft-Touch Cotton Blend",
-        stockTag: "Only 3 left",
-        image: "https://i.ibb.co/cK7bZY4W/ytgsu-512.avif"
-      },
-      {
-        id: 4,
-        name: "Esteem Ink Marble Oversized Tee",
-        category: "Oversized",
-        price: 449,
-        mrp: 799,
-        fabric: "Drop-Shoulder Printed Tee",
-        stockTag: "Hot drop",
-        image: "https://i.ibb.co/0ywsxkHn/yrdmg-512.avif"
-      },
-      {
-        id: 5,
-        name: "King 66 Beige Street Jersey",
-        category: "Oversized",
-        price: 549,
-        mrp: 999,
-        fabric: "Retro Sports Streetwear Fit",
-        stockTag: "Only 2 left",
-        image: "https://i.ibb.co/XZn8q24Q/kxw8j-512.avif"
-      }
-    ];
-
-    let isSignup = false;
-    let currentCategory = "All";
-    let cart = JSON.parse(localStorage.getItem("primedrip_cart") || "[]");
-    let orders = JSON.parse(localStorage.getItem("primedrip_orders") || "[]");
-    let discount = 0;
-
-    function isLoggedIn() {
-      return !!localStorage.getItem("primedrip_session");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.innerText = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add("hidden"), 2500);
-    }
-
-    function simpleHash(str) {
-      let h = 0;
-      for (let i = 0; i < str.length; i++) {
-        h = (Math.imul(31, h) + str.charCodeAt(i)) | 0;
-      }
-      return "pd_" + Math.abs(h).toString(36);
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && (e.key === "u" || e.key === "U" || e.key === "s" || e.key === "S")) {
-        e.preventDefault();
-      }
-    });
-
-    let timerSeconds = 14 * 60 + 59;
-    setInterval(() => {
-      const el = document.getElementById("drop-timer");
-      if (!el) return;
-      if (timerSeconds > 0) timerSeconds--;
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-      const s = String(timerSeconds % 60).padStart(2, "0");
-      el.innerText = `${m}:${s}`;
-    }, 1000);
-
-    // AUTH MODAL CONTROLS
-    function openAuthModal(signupMode = false) {
-      isSignup = signupMode;
-      syncAuthModalUI();
-      document.getElementById("auth-modal").classList.remove("hidden");
-    }
-
-    function closeAuthModal() {
-      document.getElementById("auth-modal").classList.add("hidden");
-    }
-
-    function toggleAuthMode() {
-      isSignup = !isSignup;
-      syncAuthModalUI();
-    }
-
-    function syncAuthModalUI() {
-      document.getElementById("auth-name").classList.toggle("hidden", !isSignup);
-      document.getElementById("auth-title").innerText = isSignup ? "Create Account" : "Login";
-      document.getElementById("auth-subtitle").innerText = isSignup ? "Sign up to unlock all 5 products & ordering." : "Login to unlock all products & place orders.";
-      document.getElementById("auth-submit-btn").innerText = isSignup ? "Sign Up & Unlock Store" : "Login & Unlock Store";
-      document.getElementById("auth-toggle-btn").innerText = isSignup ? "Already have an account? Login" : "New to PrimeDRIP? Create an account";
-    }
-
-    function togglePass() {
-      const input = document.getElementById("auth-pass");
-      input.type = input.type === "password" ? "text" : "password";
-    }
-
-    function handleAuthSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById("auth-name").value.trim();
-      const email = document.getElementById("auth-email").value.trim();
-      const pass = document.getElementById("auth-pass").value;
-
-      if (pass.length < 6) {
-        showToast("Password must be at least 6 characters!");
-        return;
-      }
-
-      const users = JSON.parse(localStorage.getItem("primedrip_users") || "{}");
-      const hashed = simpleHash(pass);
-
-      if (isSignup) {
-        if (users[email]) {
-          showToast("Account already exists! Please Login.");
-          isSignup = false;
-          syncAuthModalUI();
-          return;
-        }
-        users[email] = { name: name || email, pass: hashed };
-        localStorage.setItem("primedrip_users", JSON.stringify(users));
-        localStorage.setItem("primedrip_session", JSON.stringify({ email, name: name || email }));
-        showToast("Account created! Store unlocked.");
-      } else {
-        if (users[email] && users[email].pass !== hashed) {
-          showToast("Incorrect password!");
-          return;
-        }
-        const displayName = users[email] ? users[email].name : email;
-        localStorage.setItem("primedrip_session", JSON.stringify({ email, name: displayName }));
-        showToast("Welcome back! Store unlocked.");
-      }
-
-      closeAuthModal();
-      syncPageState();
-    }
-
-    function logoutUser() {
-      localStorage.removeItem("primedrip_session");
-      location.reload();
-    }
-
-    function syncPageState() {
-      const logged = isLoggedIn();
-      document.getElementById("guest-nav").classList.toggle("hidden", logged);
-      document.getElementById("user-nav").classList.toggle("hidden", !logged);
-      document.getElementById("hero-guest-cta").classList.toggle("hidden", logged);
-      document.getElementById("hero-user-info").classList.toggle("hidden", !logged);
-      document.getElementById("catalog-controls").classList.toggle("hidden", !logged);
-      document.getElementById("category-pills").classList.toggle("hidden", !logged);
-      document.getElementById("guest-lock-banner").classList.toggle("hidden", logged);
-
-      if (logged) {
-        const session = JSON.parse(localStorage.getItem("primedrip_session"));
-        document.getElementById("user-display").innerText = session.name || session.email;
-        document.getElementById("products-subtitle").innerText = "Showing all 5 streetwear & anime drops.";
-      } else {
-        document.getElementById("products-subtitle").innerText = "Previewing 1 trial product — Login / Sign Up to unlock full catalog & ordering.";
-      }
-
-      renderProducts();
-      updateCartUI();
-    }
-
-    function setCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(btn => {
-        const active = btn.innerText.includes(cat) || (cat === "All" && btn.innerText === "All Drops");
-        btn.className = active
-          ? "cat-btn gold-btn px-4 py-1.5 rounded-full text-xs font-black whitespace-nowrap"
-          : "cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap";
-      });
-      renderProducts();
-    }
-
-    function shareWhatsApp(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      const text = `Check out *${p.name}* on PrimeDRIP!\nPrice: ₹${p.price} (MRP ₹${p.mrp})\nFabric: ${p.fabric}\nOrder here: ${location.href}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
-    }
-
-    function openQuickView(id) {
-      const p = PRODUCTS.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("qv-img").src = p.image;
-      document.getElementById("qv-name").innerText = p.name;
-      document.getElementById("qv-fabric").innerText = p.fabric;
-      document.getElementById("qv-price").innerText = `₹${p.price}`;
-      document.getElementById("qv-share-btn").onclick = () => shareWhatsApp(id);
-      document.getElementById("quickview-modal").classList.remove("hidden");
-    }
-
-    function closeQuickView() {
-      document.getElementById("quickview-modal").classList.add("hidden");
-    }
-
-    function renderProducts() {
-      const logged = isLoggedIn();
-      let list = logged ? [...PRODUCTS] : [PRODUCTS[0]]; // Guest sees ONLY 1 trial product
-
-      if (logged) {
-        const q = document.getElementById("search-input").value.toLowerCase();
-        const sort = document.getElementById("sort-select").value;
-        list = list.filter(p => {
-          const matchCat = currentCategory === "All" || p.category === currentCategory;
-          const matchQ = p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q);
-          return matchCat && matchQ;
-        });
-        if (sort === "low") list.sort((a, b) => a.price - b.price);
-        if (sort === "high") list.sort((a, b) => b.price - a.price);
-      }
-
-      const grid = document.getElementById("product-grid");
-      grid.innerHTML = list.map(p => `
-        <div class="card-white rounded-2xl overflow-hidden flex flex-col">
-          <div class="relative aspect-[4/5] bg-[#faf6e8] overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white/95 text-[#9a7009] text-[10px] font-black border border-[#e5d29c]">
-              ${logged ? p.category : 'Trial Preview'}
-            </span>
-            <button type="button" onclick="event.stopPropagation(); shareWhatsApp(${p.id})" title="Share on WhatsApp" class="gold-btn absolute top-2 right-2 w-7 h-7 rounded-full font-black text-[11px] flex items-center justify-center">
-              ↗
-            </button>
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#1c1917]/90 text-[#f3d678] text-[9px] font-black uppercase tracking-wide">
-              ${p.stockTag}
-            </span>
-          </div>
-          <div class="p-3 flex-1 flex flex-col justify-between gap-2">
-            <div class="cursor-pointer" onclick="openQuickView(${p.id})">
-              <h3 class="font-bold text-xs md:text-sm line-clamp-2 text-[#1c1917]">${p.name}</h3>
-              <p class="text-[10px] text-stone-500 mt-0.5">${p.fabric}</p>
-            </div>
-            <div class="space-y-2">
-              <div class="flex items-baseline gap-1.5">
-                <span class="gold-text font-black text-sm md:text-base">₹${p.price}</span>
-                <span class="text-[11px] text-stone-400 line-through">₹${p.mrp}</span>
-              </div>
-              <div class="flex gap-1.5">
-                <select id="size-${p.id}" class="bg-[#faf9f6] border border-[#e5d29c] rounded-lg px-1.5 text-[11px] font-bold text-[#1c1917] outline-none">
-                  <option>M</option><option selected>L</option><option>XL</option><option>XXL</option>
-                </select>
-                <button onclick="addToCart(${p.id})" class="gold-btn flex-1 py-2 rounded-lg font-black text-[11px]">
-                  ${logged ? '+ Add' : 'Login to Order'}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      `).join("") || `<p class="col-span-full text-center text-stone-500 text-sm py-10">No products found.</p>`;
-    }
-
-    function addToCart(id) {
-      if (!isLoggedIn()) {
-        showToast("Please Login or Sign Up to order!");
-        openAuthModal(false);
-        return;
-      }
-      const p = PRODUCTS.find(x => x.id === id);
-      const size = document.getElementById(`size-${id}`).value;
-      const existing = cart.find(x => x.id === id && x.size === size);
-      if (existing) existing.qty++;
-      else cart.push({ ...p, size, qty: 1 });
-      saveCart();
-      showToast(`Added ${p.name} (${size})`);
-    }
-
-    function changeQty(idx, delta) {
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      saveCart();
-    }
-
-    function saveCart() {
-      localStorage.setItem("primedrip_cart", JSON.stringify(cart));
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const appliedDisc = subtotal > 0 ? Math.min(discount, subtotal) : 0;
-      const finalTotal = Math.max(0, subtotal - appliedDisc);
-
-      document.getElementById("cart-badge").innerText = totalItems;
-      document.getElementById("cart-count-title").innerText = `(${totalItems})`;
-      document.getElementById("cart-subtotal").innerText = `₹${subtotal}`;
-      document.getElementById("cart-discount").innerText = `-₹${appliedDisc}`;
-      document.getElementById("cart-total").innerText = `₹${finalTotal}`;
-      document.getElementById("pay-amount").innerText = `₹${finalTotal}`;
-      document.getElementById("upi-pay-link").href = `upi://pay?pa=9870527126@mbk&pn=PrimeDRIP&am=${finalTotal}&cu=INR`;
-      document.getElementById("checkout-btn").disabled = cart.length === 0;
-      document.getElementById("checkout-btn").classList.toggle("opacity-50", cart.length === 0);
-
-      document.getElementById("cart-items").innerHTML = cart.length
-        ? cart.map((item, idx) => `
-          <div class="flex gap-3 p-2.5 rounded-2xl bg-[#faf9f6] border border-[#e5d29c]">
-            <img src="${item.image}" class="w-14 h-16 rounded-xl object-cover border border-[#e5d29c]" />
-            <div class="flex-1">
-              <div class="font-bold text-xs line-clamp-1 text-[#1c1917]">${item.name}</div>
-              <div class="text-[11px] text-stone-500">Size: ${item.size} • ₹${item.price}</div>
-              <div class="flex items-center gap-2 mt-1.5">
-                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-md bg-white border border-[#e5d29c] text-xs font-bold">-</button>
-                <span class="text-xs font-bold">${item.qty}</span>
-                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-md bg-white border border-[#e5d29c] text-xs font-bold">+</button>
-              </div>
-            </div>
-          </div>
-        `).join("")
-        : `<p class="text-center text-stone-400 text-xs py-12">Your bag is empty.</p>`;
-    }
-
-    function applyPromo() {
-      const code = document.getElementById("promo-input").value.trim().toUpperCase();
-      if (code === "DRIP50") {
-        discount = 50;
-        showToast("₹50 OFF applied!");
-      } else {
-        discount = 0;
-        showToast("Invalid promo code");
-      }
-      updateCartUI();
-    }
-
-    function openCart() { document.getElementById("cart-modal").classList.remove("hidden"); }
-    function closeCart() { document.getElementById("cart-modal").classList.add("hidden"); }
-    function openSizeChart() { document.getElementById("size-modal").classList.remove("hidden"); }
-    function closeSizeChart() { document.getElementById("size-modal").classList.add("hidden"); }
-    function openCheckout() {
-      if (!isLoggedIn()) { openAuthModal(false); return; }
-      if (!cart.length) return;
-      closeCart();
-      document.getElementById("checkout-modal").classList.remove("hidden");
-    }
-    function closeCheckout() { document.getElementById("checkout-modal").classList.add("hidden"); }
-
-    function openOrders() {
-      const listEl = document.getElementById("orders-list");
-      listEl.innerHTML = orders.length
-        ? orders.map(o => `
-          <div class="p-3 rounded-2xl bg-[#fdf6df] border border-[#e5d29c] text-xs space-y-1">
-            <div class="flex justify-between font-bold">
-              <span class="text-[#9a7009]">#${o.id}</span>
-              <span class="text-emerald-700">${o.status}</span>
-            </div>
-            <div class="text-stone-700">Total: ₹${o.total} • UTR: <span class="font-mono">${o.utr}</span></div>
-            <div class="text-[10px] text-stone-500">${o.date}</div>
-          </div>
-        `).join("")
-        : `<p class="text-center text-stone-400 text-xs py-10">No orders placed yet.</p>`;
-      document.getElementById("orders-modal").classList.remove("hidden");
-    }
-    function closeOrders() { document.getElementById("orders-modal").classList.add("hidden"); }
-
-    function copyUPI() {
-      navigator.clipboard.writeText("9870527126@mbk");
-      showToast("UPI ID copied!");
-    }
-
-    function placePrepaidOrder(e) {
-      e.preventDefault();
-      if (!isLoggedIn()) { openAuthModal(false); return; }
-      const utr = document.getElementById("cust-utr").value.trim();
-      if (utr.length !== 12) {
-        showToast("Enter valid 12-digit UTR number!");
-        return;
-      }
-
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const total = Math.max(0, subtotal - Math.min(discount, subtotal));
-      const orderId = "PD" + Math.floor(100000 + Math.random() * 900000);
-
-      orders.unshift({
-        id: orderId,
-        utr,
-        total,
-        status: "Verifying Payment",
-        date: new Date().toLocaleString("en-IN")
-      });
-      localStorage.setItem("primedrip_orders", JSON.stringify(orders));
-
-      cart = [];
-      discount = 0;
-      saveCart();
-      closeCheckout();
-      showToast(`Order #${orderId} received! Verifying UTR.`);
-      alert(`Prepaid Order Placed!\n\nOrder ID: ${orderId}\nUTR: ${utr}\nAmount: ₹${total}\nUPI Paid To: 9870527126@mbk\n\nCheck status in "Orders" tab.`);
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      syncPageState();
-    });
-  </script>
-</body>
-</html>
+          <button onclick="closeQuickView()" class="p
