@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Signup — PrimeDRIP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <style>
+    body { background: linear-gradient(135deg,#fffdf9,#f7f3ea,#ffffff); font-family: system-ui, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(18px); border: 1px solid rgba(212,175,55,0.35); }
+    .gold-btn { background: linear-gradient(135deg,#d4af37,#b8860b); color: #fff; }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4">
+  <div class="glass w-full max-w-md rounded-3xl p-6 shadow-xl">
+    <a href="/" class="text-xs font-bold text-amber-800">← Back to PrimeDRIP</a>
+    <h1 class="text-2xl font-extrabold mt-2 mb-4">PrimeDRIP Account</h1>
+
+    <div class="flex gap-2 mb-4">
+      <button onclick="showTab('login')" class="flex-1 py-2 rounded-xl text-sm font-bold border border-amber-300 bg-white">Login</button>
+      <button onclick="showTab('signup')" class="flex-1 py-2 rounded-xl text-sm font-bold border border-amber-300 bg-amber-50">Signup</button>
+    </div>
+
+    <div id="turnstile-box" class="cf-turnstile mb-3 flex justify-center" data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"></div>
+
+    <form id="login-form" onsubmit="doLogin(event)" class="space-y-3 text-sm">
+      <input id="l-email" type="email" required placeholder="Email" class="w-full rounded-xl border border-amber-300/60 px-3 py-2" />
+      <input id="l-pass" type="password" required placeholder="Password" class="w-full rounded-xl border border-amber-300/60 px-3 py-2" />
+      <button class="gold-btn w-full py-2.5 rounded-xl font-bold">Login</button>
+    </form>
+
+    <form id="signup-form" onsubmit="doSignup(event)" class="hidden space-y-3 text-sm">
+      <input id="s-name" required placeholder="Full Name" class="w-full rounded-xl border border-amber-300/60 px-3 py-2" />
+      <input id="s-email" type="email" required placeholder="Email" class="w-full rounded-xl border border-amber-300/60 px-3 py-2" />
+      <input id="s-pass" type="password" required minlength="6" placeholder="Password (min 6 chars)" class="w-full rounded-xl border border-amber-300/60 px-3 py-2" />
+      <button class="gold-btn w-full py-2.5 rounded-xl font-bold">Create Account & Send OTP</button>
+    </form>
+
+    <form id="otp-form" onsubmit="doVerify(event)" class="hidden space-y-3 text-sm mt-3">
+      <p class="text-xs text-amber-800 font-semibold">Enter the 6-digit OTP sent to your email:</p>
+      <input id="otp-code" required placeholder="123456" class="w-full rounded-xl border border-amber-300/60 px-3 py-2 text-center tracking-widest font-bold" />
+      <button class="gold-btn w-full py-2.5 rounded-xl font-bold">Verify OTP</button>
+    </form>
+
+    <p id="msg" class="text-xs font-semibold text-center mt-4 text-amber-900"></p>
+  </div>
+
+  <script>
+    let pendingEmail = "";
+    function showTab(tab) {
+      document.getElementById("login-form").classList.toggle("hidden", tab !== "login");
+      document.getElementById("signup-form").classList.toggle("hidden", tab !== "signup");
+      document.getElementById("otp-form").classList.add("hidden");
+    }
+    const getToken = () => document.querySelector("[name='cf-turnstile-response']")?.value || "";
+
+    async function doLogin(e) {
+      e.preventDefault();
+      const res = await fetch("/api/auth/login", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: document.getElementById("l-email").value, password: document.getElementById("l-pass").value, turnstileToken: getToken() })
+      });
+      const data = await res.json();
+      document.getElementById("msg").textContent = data.message || data.error;
+      if (res.ok) setTimeout(() => location.href = "/", 800);
+    }
+
+    async function doSignup(e) {
+      e.preventDefault();
+      pendingEmail = document.getElementById("s-email").value;
+      const res = await fetch("/api/auth/signup", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: document.getElementById("s-name").value, email: pendingEmail, password: document.getElementById("s-pass").value, turnstileToken: getToken() })
+      });
+      const data = await res.json();
+      document.getElementById("msg").textContent = data.message || data.error;
+      if (res.ok) {
+        document.getElementById("signup-form").classList.add("hidden");
+        document.getElementById("otp-form").classList.remove("hidden");
+      }
+    }
+
+    async function doVerify(e) {
+      e.preventDefault();
+      const res = await fetch("/api/auth/verify-otp", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: pendingEmail, code: document.getElementById("otp-code").value })
+      });
+      const data = await res.json();
+      document.getElementById("msg").textContent = data.message || data.error;
+      if (res.ok) setTimeout(() => showTab("login"), 1000);
+    }
+  </script>
+</body>
+</html>
