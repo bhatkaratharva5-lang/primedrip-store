@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order — PrimeDRIP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: linear-gradient(135deg,#fffdf9,#f7f3ea,#ffffff); font-family: system-ui, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(255,255,255,0.7); backdrop-filter: blur(18px); border: 1px solid rgba(212,175,55,0.35); }
+    .gold-btn { background: linear-gradient(135deg,#d4af37,#b8860b); color: #fff; }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4">
+  <div class="glass w-full max-w-md rounded-3xl p-6 shadow-xl">
+    <a href="/" class="text-xs font-bold text-amber-800">← Back to Store</a>
+    <h1 class="text-2xl font-extrabold mt-2 mb-4">Track Your Order</h1>
+    <form onsubmit="track(event)" class="flex gap-2">
+      <input id="oid" required placeholder="Enter Order ID (e.g. PD-12345)" class="flex-1 rounded-xl border border-amber-300 px-3 py-2 text-sm" />
+      <button class="gold-btn px-4 py-2 rounded-xl font-bold text-sm">Track</button>
+    </form>
+    <div id="result" class="mt-4 text-sm space-y-1"></div>
+  </div>
+  <script>
+    async function track(e) {
+      e.preventDefault();
+      const id = document.getElementById("oid").value.trim();
+      const res = await fetch(`/api/track/${encodeURIComponent(id)}`);
+      const data = await res.json();
+      const box = document.getElementById("result");
+      if (!res.ok) { box.textContent = data.error; return; }
+      const o = data.order;
+      box.textContent = `Order: ${o.order_id} | ${o.product_name} (${o.size}) | ₹${o.amount} | Status: ${o.status}${o.tracking_link ? " | Tracking: " + o.tracking_link : ""}`;
+    }
+  </script>
+</body>
+</html>
