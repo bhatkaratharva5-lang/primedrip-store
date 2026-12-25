@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — PrimeDRIP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <style>
+    body { background: linear-gradient(135deg,#fffdf9,#f7f3ea,#ffffff); font-family: system-ui, sans-serif; min-height: 100vh; }
+    .glass { background: rgba(255,255,255,0.75); backdrop-filter: blur(18px); border: 1px solid rgba(212,175,55,0.35); }
+    .gold-btn { background: linear-gradient(135deg,#d4af37,#b8860b); color: #fff; }
+  </style>
+</head>
+<body class="p-4 sm:p-8">
+  <div id="login-box" class="glass max-w-sm mx-auto mt-16 rounded-3xl p-6 shadow-xl">
+    <h1 class="text-xl font-extrabold mb-3">PrimeDRIP Admin</h1>
+    <div class="cf-turnstile mb-3" data-sitekey="0x4AAAAAAGZdVkiRwLFjaHiY"></div>
+    <input id="admin-pass" type="password" placeholder="Admin Password" class="w-full rounded-xl border border-amber-300 px-3 py-2 text-sm mb-3" />
+    <button onclick="adminLogin()" class="gold-btn w-full py-2.5 rounded-xl font-bold text-sm">Unlock Panel</button>
+    <p id="login-msg" class="text-xs text-red-600 mt-2 text-center"></p>
+  </div>
+
+  <div id="dashboard" class="hidden max-w-6xl mx-auto space-y-6">
+    <div class="glass rounded-2xl p-4 flex justify-between items-center">
+      <h1 class="text-xl font-extrabold">Orders Sheet & Controls</h1>
+      <button onclick="loadOrders()" class="gold-btn px-4 py-1.5 rounded-xl text-xs font-bold">Refresh</button>
+    </div>
+
+    <div class="glass rounded-2xl p-4 overflow-x-auto">
+      <table class="w-full text-xs text-left">
+        <thead><tr class="border-b border-amber-200"><th class="p-2">Order ID</th><th class="p-2">Customer</th><th class="p-2">Product</th><th class="p-2">UTR</th><th class="p-2">Status</th><th class="p-2">Action</th></tr></thead>
+        <tbody id="orders-body"></tbody>
+      </table>
+    </div>
+
+    <div class="glass rounded-2xl p-4">
+      <h2 class="font-bold mb-3">Add New Product</h2>
+      <form onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+        <input id="p-name" required placeholder="Product Name" class="border rounded-lg px-2 py-1.5" />
+        <input id="p-cat" required placeholder="Category" class="border rounded-lg px-2 py-1.5" />
+        <input id="p-price" type="number" required placeholder="Price ₹" class="border rounded-lg px-2 py-1.5" />
+        <input id="p-fab" required placeholder="Fabric" class="border rounded-lg px-2 py-1.5" />
+        <button class="gold-btn rounded-lg font-bold py-1.5">Add Product</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    async function adminLogin() {
+      const token = document.querySelector("[name='cf-turnstile-response']")?.value || "";
+      const res = await fetch("/api/admin/login", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: document.getElementById("admin-pass").value, turnstileToken: token })
+      });
+      const data = await res.json();
+      if (!res.ok) { document.getElementById("login-msg").textContent = data.error; return; }
+      document.getElementById("login-box").classList.add("hidden");
+      document.getElementById("dashboard").classList.remove("hidden");
+      loadOrders();
+    }
+
+    async function loadOrders() {
+      const res = await fetch("/api/admin/orders");
+      const data = await res.json();
+      const body = document.getElementById("orders-body");
+      body.innerHTML = "";
+      (data.orders || []).forEach(o => {
+        const tr = document.createElement("tr");
+        tr.className = "border-b border-amber-100";
+        tr.innerHTML = `<td class="p-2 font-bold"></td><td class="p-2"></td><td class="p-2"></td><td class="p-2 font-mono"></td><td class="p-2"></td><td class="p-2"></td>`;
+        tr.children[0].textContent = o.order_id;
+        tr.children[1].textContent = `${o.customer_name} (${o.phone})`;
+        tr.children[2].textContent = `${o.product_name} (${o.size}) ₹${o.amount}`;
+        tr.children[3].textContent = o.utr_number;
+        tr.children[4].textContent = o.status;
+        const btn = document.createElement("button");
+        btn.className = "gold-btn px-2 py-1 rounded text-[10px] font-bold";
+        btn.textContent = "Mark Shipped";
+        btn.onclick = async () => {
+          const link = prompt("Tracking link (optional):", "");
+          await fetch("/api/admin/orders/update", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ orderId: o.order_id, status: "Shipped", trackingLink: link || "" })
+          });
+          loadOrders();
+        };
+        tr.children[5].appendChild(btn);
+        body.appendChild(tr);
+      });
+    }
+
+    async function addProduct(e) {
+      e.preventDefault();
+      await fetch("/api/admin/products", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("p-name").value,
+          category: document.getElementById("p-cat").value,
+          price: document.getElementById("p-price").value,
+          fabric: document.getElementById("p-fab").value
+        })
+      });
+      alert("Product added!");
+    }
+  </script>
+</body>
+</html>
