@@ -1,72 +1,86 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PrimeDRIP | Streetwear & Anime Drops</title>
+  <title>PrimeDRIP | Luxury Streetwear & Anime Drops</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
-      background-color: #000000;
-      color: #ffffff;
+      background-color: #faf9f6;
+      color: #1c1917;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
-    .glass {
-      background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    .gold-gradient {
+      background: linear-gradient(135deg, #d4af37 0%, #f3d678 50%, #b8860b 100%);
     }
-    .glass-card {
-      background: rgba(18, 18, 22, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .gold-text {
+      background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #9a7009 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.55);
+    .gold-btn {
+      background: linear-gradient(135deg, #d4af37 0%, #c59b27 100%);
+      color: #1c1917;
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .gold-btn:hover {
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.5);
+      transform: translateY(-1px);
+    }
+    .gold-btn:active {
+      transform: scale(0.98);
+    }
+    .card-white {
+      background: #ffffff;
+      border: 1px solid #e7e0c9;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-white:hover {
+      border-color: #d4af37;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.18);
       transform: translateY(-2px);
     }
     img {
       -webkit-user-drag: none;
       user-select: none;
     }
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #000; }
-    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 99px; }
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden" oncontextmenu="return false;">
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full glass border-sky-400/50 text-sm font-semibold text-sky-300 shadow-2xl whitespace-nowrap"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-2.5 rounded-full bg-white border-2 border-[#d4af37] text-sm font-bold text-[#1c1917] shadow-2xl whitespace-nowrap"></div>
 
   <!-- ========================================================= -->
-  <!-- 1. AUTH GATE (Sirf 1 Trial Product + Login/Signup Box)     -->
+  <!-- 1. AUTH GATE (White & Gold + Sirf 1 Trial Product)         -->
   <!-- ========================================================= -->
-  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.14),_transparent_55%)]">
-    <div class="max-w-3xl w-full grid md:grid-cols-2 gap-6 glass rounded-3xl p-6 md:p-8 shadow-2xl">
+  <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#fffdf7] via-[#faf6e8] to-[#f4ebd0]">
+    <div class="max-w-3xl w-full grid md:grid-cols-2 gap-6 bg-white border-2 border-[#e5d29c] rounded-3xl p-6 md:p-8 shadow-2xl">
       
       <!-- Single Trial Product Preview -->
-      <div class="flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-white/10 pb-6 md:pb-0 md:pr-6">
-        <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-sky-500/15 text-sky-400 border border-sky-500/30 mb-3">
-          Live Drop Preview • <span id="gate-viewers">14</span> Viewing
+      <div class="flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-[#efe4c4] pb-6 md:pb-0 md:pr-6">
+        <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-[#fdf6df] text-[#9a7009] border border-[#e5d29c] mb-3">
+          Drop Preview • <span id="gate-viewers">14</span> Viewing
         </span>
         <img 
           src="https://i.ibb.co/d9d2GdR/t4wa5-512.avif" 
           alt="Attack on Titan Eren Oversized Tee" 
-          class="w-48 h-56 object-cover rounded-2xl shadow-xl mb-4 border border-white/15"
+          class="w-48 h-56 object-cover rounded-2xl shadow-lg mb-4 border-2 border-[#d4af37]"
         />
-        <h3 class="font-bold text-lg text-white">Attack on Titan Eren Tee</h3>
+        <h3 class="font-bold text-lg text-[#1c1917]">Attack on Titan Eren Tee</h3>
         <div class="flex items-center gap-2 mt-1">
-          <span class="text-sky-400 font-extrabold text-xl">₹599</span>
-          <span class="text-gray-500 line-through text-sm">₹999</span>
-          <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded">40% OFF</span>
+          <span class="gold-text font-extrabold text-xl">₹599</span>
+          <span class="text-stone-400 line-through text-sm">₹999</span>
+          <span class="text-[10px] font-bold bg-[#fdf6df] text-[#9a7009] border border-[#e5d29c] px-1.5 py-0.5 rounded">40% OFF</span>
         </div>
-        <p class="text-xs text-gray-400 mt-2 max-w-[230px]">
+        <p class="text-xs text-stone-500 mt-2 max-w-[230px]">
           Sign up or login to unlock all drops, cart, promo codes &amp; prepaid checkout.
         </p>
-        <div class="mt-3 flex items-center gap-2 text-[11px] text-emerald-400 font-medium">
+        <div class="mt-3 flex items-center gap-2 text-[11px] text-[#9a7009] font-semibold">
           <span>🔒 Prepaid Only</span>
           <span>•</span>
           <span>⚡ Pan-India Dispatch</span>
@@ -76,30 +90,30 @@
       <!-- Login / Signup Form -->
       <div class="flex flex-col justify-center">
         <div class="mb-4">
-          <div class="text-2xl font-black tracking-tight">
-            Prime<span class="text-sky-400">DRIP</span>
+          <div class="text-3xl font-black tracking-tight text-[#1c1917]">
+            Prime<span class="gold-text">DRIP</span>
           </div>
-          <h2 id="auth-title" class="text-lg font-bold mt-1 text-white">Welcome back</h2>
-          <p id="auth-subtitle" class="text-xs text-gray-400">Login to unlock the full streetwear store.</p>
+          <h2 id="auth-title" class="text-lg font-bold mt-1 text-[#1c1917]">Welcome back</h2>
+          <p id="auth-subtitle" class="text-xs text-stone-500">Login to unlock the luxury streetwear store.</p>
         </div>
 
         <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
-          <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full p-3 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-sky-400 text-sm text-white placeholder-gray-400" />
-          <input id="auth-email" type="text" placeholder="Email or 10-digit Mobile" required class="w-full p-3 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-sky-400 text-sm text-white placeholder-gray-400" />
+          <input id="auth-name" type="text" placeholder="Full Name" class="hidden w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm text-[#1c1917]" />
+          <input id="auth-email" type="text" placeholder="Email or 10-digit Mobile" required class="w-full p-3 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm text-[#1c1917]" />
           
           <div class="relative">
-            <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" required class="w-full p-3 pr-12 rounded-xl bg-white/10 border border-white/15 outline-none focus:border-sky-400 text-sm text-white placeholder-gray-400" />
-            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-white">
+            <input id="auth-pass" type="password" placeholder="Password (min 6 chars)" required class="w-full p-3 pr-12 rounded-xl bg-[#faf9f6] border border-[#e5d29c] outline-none focus:border-[#d4af37] text-sm text-[#1c1917]" />
+            <button type="button" onclick="togglePass()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#9a7009] hover:text-[#1c1917]">
               Show
             </button>
           </div>
 
-          <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.98] font-bold text-black text-sm transition shadow-lg shadow-sky-500/20">
+          <button id="auth-submit-btn" type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm tracking-wide">
             Login &amp; Unlock Store
           </button>
         </form>
 
-        <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs text-gray-400 hover:text-sky-400 text-center w-full transition">
+        <button type="button" onclick="toggleAuthMode()" id="auth-toggle-btn" class="mt-4 text-xs font-semibold text-[#9a7009] hover:underline text-center w-full">
           New to PrimeDRIP? Create an account
         </button>
       </div>
@@ -108,34 +122,34 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 2. MAIN STORE (Hidden until Login / Signup)                -->
+  <!-- 2. MAIN STORE (Golden & White Luxury Theme)                -->
   <!-- ========================================================= -->
   <div id="main-store" class="hidden pb-24">
 
-    <!-- Urgency Announcement Bar with Live Countdown -->
-    <div class="bg-sky-500 text-black text-[11px] font-bold text-center py-1.5 px-3 tracking-wide">
-      PREPAID ONLY (NO COD) • Code <span class="underline">DRIP50</span> for ₹50 OFF • Drop ends in <span id="drop-timer" class="font-mono bg-black/15 px-1.5 py-0.5 rounded">14:59</span>
+    <!-- Gold Urgency Announcement Bar -->
+    <div class="gold-gradient text-[#1c1917] text-[11px] font-extrabold text-center py-2 px-3 tracking-wide shadow-sm">
+      PREPAID ONLY (NO COD) • Code <span class="underline">DRIP50</span> for ₹50 OFF • Drop ends in <span id="drop-timer" class="font-mono bg-white/50 px-1.5 py-0.5 rounded">14:59</span>
     </div>
 
-    <!-- Sticky Navbar -->
-    <header class="sticky top-0 z-40 glass border-x-0 border-t-0">
+    <!-- Sticky White & Gold Navbar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e5d29c] shadow-sm">
       <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <div class="text-xl font-black tracking-tight">
-          Prime<span class="text-sky-400">DRIP</span>
+        <div class="text-xl font-black tracking-tight text-[#1c1917]">
+          Prime<span class="gold-text">DRIP</span>
         </div>
 
         <div class="flex items-center gap-1.5">
-          <button onclick="openOrders()" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium border border-white/10">
+          <button onclick="openOrders()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
             Orders
           </button>
-          <button onclick="openSizeChart()" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-xs font-medium border border-white/10">
+          <button onclick="openSizeChart()" class="px-2.5 py-1.5 rounded-lg bg-[#fdf6df] hover:bg-[#f7e9b8] text-xs font-bold text-[#1c1917] border border-[#e5d29c]">
             Sizes
           </button>
-          <button onclick="openCart()" class="relative px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-black text-xs font-bold flex items-center gap-1.5">
+          <button onclick="openCart()" class="gold-btn relative px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5">
             <span>Cart</span>
-            <span id="cart-badge" class="bg-black text-sky-400 text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
+            <span id="cart-badge" class="bg-[#1c1917] text-[#f3d678] text-[10px] font-black px-1.5 py-0.5 rounded-full">0</span>
           </button>
-          <button onclick="logoutUser()" title="Logout" class="px-2 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-semibold border border-red-500/30">
+          <button onclick="logoutUser()" title="Logout" class="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold border border-red-200">
             Exit
           </button>
         </div>
@@ -146,14 +160,14 @@
     <main class="max-w-6xl mx-auto px-4 pt-5">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
         <div>
-          <h1 class="text-xl md:text-2xl font-black">Streetwear &amp; Anime Drops</h1>
-          <p class="text-xs text-gray-400">Hi <span id="user-display" class="text-sky-400 font-semibold"></span> • No Return (Exchange only on wrong/damaged item with unboxing video)</p>
+          <h1 class="text-xl md:text-2xl font-black text-[#1c1917]">Streetwear &amp; Anime Drops</h1>
+          <p class="text-xs text-stone-500">Hi <span id="user-display" class="text-[#9a7009] font-bold"></span> • No Return (Exchange only on wrong/damaged item with unboxing video)</p>
         </div>
 
         <!-- Search & Sort -->
         <div class="flex gap-2 w-full md:w-auto">
-          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Search tees..." class="flex-1 md:w-56 px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm outline-none focus:border-sky-400" />
-          <select id="sort-select" onchange="renderProducts()" class="px-3 py-2 rounded-xl bg-zinc-900 border border-white/10 text-xs text-gray-200 outline-none focus:border-sky-400">
+          <input id="search-input" type="text" oninput="renderProducts()" placeholder="Search tees..." class="flex-1 md:w-56 px-3.5 py-2 rounded-xl bg-white border border-[#e5d29c] text-sm outline-none focus:border-[#d4af37]" />
+          <select id="sort-select" onchange="renderProducts()" class="px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-xs font-semibold text-[#1c1917] outline-none focus:border-[#d4af37]">
             <option value="featured">Featured</option>
             <option value="low">Price: Low to High</option>
             <option value="high">Price: High to Low</option>
@@ -163,10 +177,10 @@
 
       <!-- Category Filter Pills -->
       <div class="flex gap-2 overflow-x-auto pb-2 mb-5">
-        <button onclick="setCategory('All')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-sky-500 text-black whitespace-nowrap">All Drops</button>
-        <button onclick="setCategory('Anime')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">Anime</button>
-        <button onclick="setCategory('Oversized')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">Oversized</button>
-        <button onclick="setCategory('Minimal')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap">Minimal</button>
+        <button onclick="setCategory('All')" class="cat-btn gold-btn px-4 py-1.5 rounded-full text-xs font-black whitespace-nowrap">All Drops</button>
+        <button onclick="setCategory('Anime')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Anime</button>
+        <button onclick="setCategory('Oversized')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Oversized</button>
+        <button onclick="setCategory('Minimal')" class="cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap">Minimal</button>
       </div>
 
       <!-- Product Grid -->
@@ -175,38 +189,36 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 3. CART & PREPAID CHECKOUT DRAWER                          -->
+  <!-- 3. CART DRAWER                                             -->
   <!-- ========================================================= -->
-  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-md bg-zinc-950 border-l border-white/10 h-full flex flex-col">
-      <div class="p-4 border-b border-white/10 flex items-center justify-between">
-        <h2 class="font-bold text-lg">Your Bag <span id="cart-count-title" class="text-sky-400 text-sm"></span></h2>
-        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm">✕</button>
+  <div id="cart-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-white border-l-2 border-[#d4af37] h-full flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-[#efe4c4] flex items-center justify-between bg-[#fffdf7]">
+        <h2 class="font-black text-lg text-[#1c1917]">Your Bag <span id="cart-count-title" class="gold-text text-sm"></span></h2>
+        <button onclick="closeCart()" class="w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] font-bold text-sm">✕</button>
       </div>
 
-      <!-- Cart Items -->
       <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
 
-      <!-- Promo + Totals + Prepaid Notice -->
-      <div class="p-4 border-t border-white/10 bg-black space-y-3">
+      <div class="p-4 border-t border-[#efe4c4] bg-[#fffdf7] space-y-3">
         <div class="flex gap-2">
-          <input id="promo-input" type="text" placeholder="Promo code (DRIP50)" class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs uppercase outline-none focus:border-sky-400" />
-          <button onclick="applyPromo()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold">Apply</button>
+          <input id="promo-input" type="text" placeholder="Promo code (DRIP50)" class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#e5d29c] text-xs uppercase outline-none focus:border-[#d4af37]" />
+          <button onclick="applyPromo()" class="px-4 py-2 rounded-xl bg-[#1c1917] text-[#f3d678] text-xs font-bold">Apply</button>
         </div>
 
-        <div class="text-xs space-y-1 text-gray-300">
-          <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
-          <div class="flex justify-between text-emerald-400"><span>Discount</span><span id="cart-discount">-₹0</span></div>
-          <div class="flex justify-between"><span>Shipping</span><span class="text-emerald-400 font-semibold">FREE</span></div>
-          <div class="flex justify-between text-base font-black text-white pt-2 border-t border-white/10">
-            <span>Total Payable (Prepaid)</span><span id="cart-total">₹0</span>
+        <div class="text-xs space-y-1 text-stone-600">
+          <div class="flex justify-between"><span>Subtotal</span><span id="cart-subtotal" class="font-semibold">₹0</span></div>
+          <div class="flex justify-between text-emerald-700 font-semibold"><span>Discount</span><span id="cart-discount">-₹0</span></div>
+          <div class="flex justify-between"><span>Shipping</span><span class="text-emerald-700 font-bold">FREE</span></div>
+          <div class="flex justify-between text-base font-black text-[#1c1917] pt-2 border-t border-[#efe4c4]">
+            <span>Total Payable (Prepaid)</span><span id="cart-total" class="gold-text">₹0</span>
           </div>
         </div>
 
-        <button onclick="openCheckout()" id="checkout-btn" class="w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-black font-bold text-sm transition">
+        <button onclick="openCheckout()" id="checkout-btn" class="gold-btn w-full py-3 rounded-xl font-black text-sm">
           Proceed to Prepaid Payment
         </button>
-        <p class="text-[10px] text-center text-gray-500">No COD available • No Return Policy (Unboxing video required for damaged/wrong item exchange)</p>
+        <p class="text-[10px] text-center text-stone-500">No COD • Exchange only on wrong/damaged item with unboxing video</p>
       </div>
     </div>
   </div>
@@ -214,38 +226,38 @@
   <!-- ========================================================= -->
   <!-- 4. PREPAID UPI CHECKOUT MODAL                              -->
   <!-- ========================================================= -->
-  <div id="checkout-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-    <div class="max-w-md w-full glass rounded-3xl p-6 space-y-4 my-auto">
+  <div id="checkout-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-md w-full bg-white border-2 border-[#d4af37] rounded-3xl p-6 space-y-4 my-auto shadow-2xl">
       <div class="flex justify-between items-center">
-        <h3 class="text-lg font-black">Prepaid UPI Checkout</h3>
-        <button onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-white/10 text-sm">✕</button>
+        <h3 class="text-lg font-black text-[#1c1917]">Prepaid UPI Checkout</h3>
+        <button onclick="closeCheckout()" class="w-8 h-8 rounded-full bg-[#fdf6df] border border-[#e5d29c] text-sm font-bold">✕</button>
       </div>
 
-      <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/30 space-y-2.5">
-        <div class="flex items-center justify-between text-xs text-sky-200">
+      <div class="p-3 rounded-2xl bg-[#fdf6df] border border-[#e5d29c] space-y-2.5">
+        <div class="flex items-center justify-between text-xs">
           <div>
-            <div class="font-bold text-sky-400">UPI ID: 9870527126@mbk</div>
-            <div class="text-[11px] text-gray-300 mt-0.5">Pay exact <strong id="pay-amount" class="text-white">₹0</strong> using any UPI app</div>
+            <div class="font-black text-[#9a7009]">UPI ID: 9870527126@mbk</div>
+            <div class="text-[11px] text-stone-600 mt-0.5">Pay exact <strong id="pay-amount" class="text-[#1c1917]">₹0</strong> using any UPI app</div>
           </div>
-          <button onclick="copyUPI()" class="px-3 py-1.5 rounded-lg bg-sky-500 text-black font-bold text-[11px]">Copy</button>
+          <button onclick="copyUPI()" class="gold-btn px-3 py-1.5 rounded-lg font-black text-[11px]">Copy</button>
         </div>
-        <a id="upi-pay-link" href="upi://pay?pa=9870527126@mbk&pn=PrimeDRIP&cu=INR" class="block w-full text-center py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 font-bold text-xs transition">
+        <a id="upi-pay-link" href="upi://pay?pa=9870527126@mbk&pn=PrimeDRIP&cu=INR" class="block w-full text-center py-2.5 rounded-xl bg-[#1c1917] text-[#f3d678] font-bold text-xs shadow">
           Pay Now via UPI App (Auto-Fill Amount)
         </a>
       </div>
 
       <form onsubmit="placePrepaidOrder(event)" class="space-y-3">
-        <input id="cust-name" type="text" placeholder="Receiver Full Name" required class="w-full p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs outline-none focus:border-sky-400" />
-        <input id="cust-phone" type="tel" pattern="[0-9]{10}" placeholder="10-Digit Mobile Number" required class="w-full p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs outline-none focus:border-sky-400" />
-        <textarea id="cust-address" rows="2" placeholder="Full Address with Landmark & Pincode" required class="w-full p-2.5 rounded-xl bg-white/10 border border-white/15 text-xs outline-none focus:border-sky-400"></textarea>
+        <input id="cust-name" type="text" placeholder="Receiver Full Name" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs outline-none focus:border-[#d4af37]" />
+        <input id="cust-phone" type="tel" pattern="[0-9]{10}" placeholder="10-Digit Mobile Number" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs outline-none focus:border-[#d4af37]" />
+        <textarea id="cust-address" rows="2" placeholder="Full Address with Landmark & Pincode" required class="w-full p-2.5 rounded-xl bg-[#faf9f6] border border-[#e5d29c] text-xs outline-none focus:border-[#d4af37]"></textarea>
         
         <div>
-          <label class="block text-[11px] font-bold text-emerald-400 mb-1">12-Digit UPI Transaction ID / UTR *</label>
-          <input id="cust-utr" type="text" pattern="[A-Za-z0-9]{12}" maxlength="12" placeholder="Enter exact 12-digit UTR number" required class="w-full p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/40 text-xs outline-none focus:border-emerald-400 font-mono" />
-          <p class="text-[10px] text-gray-400 mt-1">Prepaid only — NO COD. Orders without valid UTR will be rejected.</p>
+          <label class="block text-[11px] font-bold text-[#9a7009] mb-1">12-Digit UPI Transaction ID / UTR *</label>
+          <input id="cust-utr" type="text" pattern="[A-Za-z0-9]{12}" maxlength="12" placeholder="Enter exact 12-digit UTR number" required class="w-full p-2.5 rounded-xl bg-[#fdf6df] border border-[#d4af37] text-xs outline-none font-mono" />
+          <p class="text-[10px] text-stone-500 mt-1">Prepaid only — NO COD. Orders without valid UTR will be rejected.</p>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-sm transition">
+        <button type="submit" class="gold-btn w-full py-3 rounded-xl font-black text-sm">
           Confirm Prepaid Order
         </button>
       </form>
@@ -255,30 +267,30 @@
   <!-- ========================================================= -->
   <!-- 5. PRODUCT QUICK-VIEW / ZOOM MODAL                         -->
   <!-- ========================================================= -->
-  <div id="quickview-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="max-w-sm w-full glass rounded-3xl overflow-hidden">
-      <div class="relative bg-zinc-900">
+  <div id="quickview-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-3xl overflow-hidden shadow-2xl">
+      <div class="relative bg-[#faf9f6]">
         <img id="qv-img" src="" class="w-full max-h-80 object-cover" />
-        <button onclick="closeQuickView()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/75 text-white text-sm">✕</button>
+        <button onclick="closeQuickView()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 border border-[#d4af37] text-[#1c1917] font-bold text-sm">✕</button>
       </div>
       <div class="p-4 space-y-2.5">
         <div class="flex justify-between items-start gap-2">
           <div>
-            <h3 id="qv-name" class="font-bold text-base text-white"></h3>
-            <p id="qv-fabric" class="text-xs text-gray-400"></p>
+            <h3 id="qv-name" class="font-bold text-base text-[#1c1917]"></h3>
+            <p id="qv-fabric" class="text-xs text-stone-500"></p>
           </div>
-          <span id="qv-price" class="font-black text-lg text-sky-400"></span>
+          <span id="qv-price" class="gold-text font-black text-lg"></span>
         </div>
-        <div class="text-[11px] text-gray-300 bg-white/5 border border-white/10 rounded-xl p-2.5 space-y-1">
+        <div class="text-[11px] text-stone-700 bg-[#fdf6df] border border-[#e5d29c] rounded-xl p-2.5 space-y-1">
           <div>• <strong>Fit:</strong> Relaxed / Drop-Shoulder</div>
           <div>• <strong>Care:</strong> Cold wash inside-out</div>
           <div>• <strong>Policy:</strong> Prepaid only. Exchange only on damaged/wrong item with unboxing video.</div>
         </div>
         <div class="flex gap-2 pt-1">
-          <button id="qv-share-btn" class="flex-1 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-bold text-xs">
+          <button id="qv-share-btn" class="gold-btn flex-1 py-2.5 rounded-xl font-black text-xs">
             Share on WhatsApp
           </button>
-          <button onclick="closeQuickView()" class="px-4 py-2.5 rounded-xl bg-white/10 text-xs font-bold">Close</button>
+          <button onclick="closeQuickView()" class="px-4 py-2.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-bold">Close</button>
         </div>
       </div>
     </div>
@@ -287,11 +299,11 @@
   <!-- ========================================================= -->
   <!-- 6. MY ORDERS MODAL                                         -->
   <!-- ========================================================= -->
-  <div id="orders-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="max-w-md w-full glass rounded-3xl p-5 max-h-[80vh] flex flex-col">
+  <div id="orders-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white border-2 border-[#d4af37] rounded-3xl p-5 max-h-[80vh] flex flex-col shadow-2xl">
       <div class="flex justify-between items-center mb-3">
-        <h3 class="font-bold text-base">My Orders</h3>
-        <button onclick="closeOrders()" class="w-7 h-7 rounded-full bg-white/10 text-xs">✕</button>
+        <h3 class="font-black text-base text-[#1c1917]">My Orders</h3>
+        <button onclick="closeOrders()" class="w-7 h-7 rounded-full bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold">✕</button>
       </div>
       <div id="orders-list" class="overflow-y-auto space-y-2.5 flex-1"></div>
     </div>
@@ -300,19 +312,19 @@
   <!-- ========================================================= -->
   <!-- 7. SIZE CHART MODAL                                        -->
   <!-- ========================================================= -->
-  <div id="size-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-sm w-full glass rounded-2xl p-5">
+  <div id="size-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-white border-2 border-[#d4af37] rounded-2xl p-5 shadow-2xl">
       <div class="flex justify-between items-center mb-3">
-        <h3 class="font-bold text-base">Oversized Size Guide (Inches)</h3>
-        <button onclick="closeSizeChart()" class="w-7 h-7 rounded-full bg-white/10 text-xs">✕</button>
+        <h3 class="font-black text-base text-[#1c1917]">Oversized Size Guide (Inches)</h3>
+        <button onclick="closeSizeChart()" class="w-7 h-7 rounded-full bg-[#fdf6df] border border-[#e5d29c] text-xs font-bold">✕</button>
       </div>
       <table class="w-full text-xs text-left border-collapse">
         <thead>
-          <tr class="border-b border-white/15 text-sky-400">
+          <tr class="border-b-2 border-[#e5d29c] text-[#9a7009]">
             <th class="py-2">Size</th><th class="py-2">Chest</th><th class="py-2">Length</th>
           </tr>
         </thead>
-        <tbody class="text-gray-300 divide-y divide-white/10">
+        <tbody class="text-stone-700 divide-y divide-[#efe4c4]">
           <tr><td class="py-2 font-bold">M</td><td>40"</td><td>28"</td></tr>
           <tr><td class="py-2 font-bold">L</td><td>42"</td><td>29"</td></tr>
           <tr><td class="py-2 font-bold">XL</td><td>44"</td><td>30"</td></tr>
@@ -407,7 +419,6 @@
       }
     });
 
-    // Live 15-min countdown timer
     let timerSeconds = 14 * 60 + 59;
     setInterval(() => {
       const el = document.getElementById("drop-timer");
@@ -418,7 +429,6 @@
       el.innerText = `${m}:${s}`;
     }, 1000);
 
-    // Subtle live viewer fluctuation on gate
     setInterval(() => {
       const el = document.getElementById("gate-viewers");
       if (!el) return;
@@ -434,7 +444,7 @@
       isSignup = !isSignup;
       document.getElementById("auth-name").classList.toggle("hidden", !isSignup);
       document.getElementById("auth-title").innerText = isSignup ? "Create PrimeDRIP Account" : "Welcome back";
-      document.getElementById("auth-subtitle").innerText = isSignup ? "Sign up to unlock all streetwear drops." : "Login to unlock the full streetwear store.";
+      document.getElementById("auth-subtitle").innerText = isSignup ? "Sign up to unlock all streetwear drops." : "Login to unlock the luxury streetwear store.";
       document.getElementById("auth-submit-btn").innerText = isSignup ? "Sign Up & Unlock Store" : "Login & Unlock Store";
       document.getElementById("auth-toggle-btn").innerText = isSignup ? "Already have an account? Login" : "New to PrimeDRIP? Create an account";
     }
@@ -496,8 +506,8 @@
       document.querySelectorAll(".cat-btn").forEach(btn => {
         const active = btn.innerText.includes(cat) || (cat === "All" && btn.innerText === "All Drops");
         btn.className = active
-          ? "cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-sky-500 text-black whitespace-nowrap"
-          : "cat-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 whitespace-nowrap";
+          ? "cat-btn gold-btn px-4 py-1.5 rounded-full text-xs font-black whitespace-nowrap"
+          : "cat-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white border border-[#e5d29c] text-stone-700 whitespace-nowrap";
       });
       renderProducts();
     }
@@ -538,41 +548,41 @@
 
       const grid = document.getElementById("product-grid");
       grid.innerHTML = list.map(p => `
-        <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
-          <div class="relative aspect-[4/5] bg-zinc-900 overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
+        <div class="card-white rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[4/5] bg-[#faf6e8] overflow-hidden cursor-pointer" onclick="openQuickView(${p.id})">
             <img src="${p.image}" alt="${p.name}" loading="lazy" class="w-full h-full object-cover" />
-            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/75 text-sky-400 text-[10px] font-bold border border-white/10">
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white/95 text-[#9a7009] text-[10px] font-black border border-[#e5d29c]">
               ${p.category}
             </span>
-            <button type="button" onclick="event.stopPropagation(); shareWhatsApp(${p.id})" title="Share on WhatsApp" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-emerald-500 text-black font-black text-[11px] flex items-center justify-center shadow">
+            <button type="button" onclick="event.stopPropagation(); shareWhatsApp(${p.id})" title="Share on WhatsApp" class="gold-btn absolute top-2 right-2 w-7 h-7 rounded-full font-black text-[11px] flex items-center justify-center">
               ↗
             </button>
-            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-red-500/90 text-white text-[9px] font-black uppercase tracking-wide">
+            <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-[#1c1917]/90 text-[#f3d678] text-[9px] font-black uppercase tracking-wide">
               ${p.stockTag}
             </span>
           </div>
           <div class="p-3 flex-1 flex flex-col justify-between gap-2">
             <div class="cursor-pointer" onclick="openQuickView(${p.id})">
-              <h3 class="font-bold text-xs md:text-sm line-clamp-2 text-white">${p.name}</h3>
-              <p class="text-[10px] text-gray-400 mt-0.5">${p.fabric}</p>
+              <h3 class="font-bold text-xs md:text-sm line-clamp-2 text-[#1c1917]">${p.name}</h3>
+              <p class="text-[10px] text-stone-500 mt-0.5">${p.fabric}</p>
             </div>
             <div class="space-y-2">
               <div class="flex items-baseline gap-1.5">
-                <span class="font-black text-sky-400 text-sm md:text-base">₹${p.price}</span>
-                <span class="text-[11px] text-gray-500 line-through">₹${p.mrp}</span>
+                <span class="gold-text font-black text-sm md:text-base">₹${p.price}</span>
+                <span class="text-[11px] text-stone-400 line-through">₹${p.mrp}</span>
               </div>
               <div class="flex gap-1.5">
-                <select id="size-${p.id}" class="bg-zinc-900 border border-white/15 rounded-lg px-1.5 text-[11px] outline-none">
+                <select id="size-${p.id}" class="bg-[#faf9f6] border border-[#e5d29c] rounded-lg px-1.5 text-[11px] font-bold text-[#1c1917] outline-none">
                   <option>M</option><option selected>L</option><option>XL</option><option>XXL</option>
                 </select>
-                <button onclick="addToCart(${p.id})" class="flex-1 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-black font-bold text-[11px] transition">
+                <button onclick="addToCart(${p.id})" class="gold-btn flex-1 py-2 rounded-lg font-black text-[11px]">
                   + Add
                 </button>
               </div>
             </div>
           </div>
         </div>
-      `).join("") || `<p class="col-span-full text-center text-gray-400 text-sm py-10">No products found.</p>`;
+      `).join("") || `<p class="col-span-full text-center text-stone-500 text-sm py-10">No products found.</p>`;
     }
 
     function addToCart(id) {
@@ -614,20 +624,20 @@
 
       document.getElementById("cart-items").innerHTML = cart.length
         ? cart.map((item, idx) => `
-          <div class="flex gap-3 p-2.5 rounded-2xl bg-white/5 border border-white/10">
-            <img src="${item.image}" class="w-14 h-16 rounded-xl object-cover" />
+          <div class="flex gap-3 p-2.5 rounded-2xl bg-[#faf9f6] border border-[#e5d29c]">
+            <img src="${item.image}" class="w-14 h-16 rounded-xl object-cover border border-[#e5d29c]" />
             <div class="flex-1">
-              <div class="font-bold text-xs line-clamp-1">${item.name}</div>
-              <div class="text-[11px] text-gray-400">Size: ${item.size} • ₹${item.price}</div>
+              <div class="font-bold text-xs line-clamp-1 text-[#1c1917]">${item.name}</div>
+              <div class="text-[11px] text-stone-500">Size: ${item.size} • ₹${item.price}</div>
               <div class="flex items-center gap-2 mt-1.5">
-                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-md bg-white/10 text-xs font-bold">-</button>
+                <button onclick="changeQty(${idx}, -1)" class="w-6 h-6 rounded-md bg-white border border-[#e5d29c] text-xs font-bold">-</button>
                 <span class="text-xs font-bold">${item.qty}</span>
-                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-md bg-white/10 text-xs font-bold">+</button>
+                <button onclick="changeQty(${idx}, 1)" class="w-6 h-6 rounded-md bg-white border border-[#e5d29c] text-xs font-bold">+</button>
               </div>
             </div>
           </div>
         `).join("")
-        : `<p class="text-center text-gray-500 text-xs py-12">Your bag is empty.</p>`;
+        : `<p class="text-center text-stone-400 text-xs py-12">Your bag is empty.</p>`;
     }
 
     function applyPromo() {
@@ -657,16 +667,16 @@
       const listEl = document.getElementById("orders-list");
       listEl.innerHTML = orders.length
         ? orders.map(o => `
-          <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-1">
+          <div class="p-3 rounded-2xl bg-[#fdf6df] border border-[#e5d29c] text-xs space-y-1">
             <div class="flex justify-between font-bold">
-              <span class="text-sky-400">#${o.id}</span>
-              <span class="text-emerald-400">${o.status}</span>
+              <span class="text-[#9a7009]">#${o.id}</span>
+              <span class="text-emerald-700">${o.status}</span>
             </div>
-            <div class="text-gray-300">Total: ₹${o.total} • UTR: <span class="font-mono">${o.utr}</span></div>
-            <div class="text-[10px] text-gray-500">${o.date}</div>
+            <div class="text-stone-700">Total: ₹${o.total} • UTR: <span class="font-mono">${o.utr}</span></div>
+            <div class="text-[10px] text-stone-500">${o.date}</div>
           </div>
         `).join("")
-        : `<p class="text-center text-gray-500 text-xs py-10">No orders placed yet.</p>`;
+        : `<p class="text-center text-stone-400 text-xs py-10">No orders placed yet.</p>`;
       document.getElementById("orders-modal").classList.remove("hidden");
     }
     function closeOrders() { document.getElementById("orders-modal").classList.add("hidden"); }
